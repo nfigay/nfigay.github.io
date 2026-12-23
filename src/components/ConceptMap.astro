@@ -98,31 +98,13 @@ const fr = Astro.props.lang === 'fr';
 </main>
 
 <script>
+  import { concepts, containsQuery, occurrences } from '../lib/concept-lexicon.mjs';
   const root = document.querySelector('[data-concept-map]');
 
   if (root) {
     const fr = root.dataset.lang === 'fr';
 
-    const labels = [
-      ['ontology', 'Ontology'],
-      ['interoperability', 'Interoperability'],
-      ['semantic', 'Semantic'],
-      ['architecture', 'Architecture'],
-      ['archimate', 'ArchiMate'],
-      ['plm', 'PLM'],
-      ['mbse', 'MBSE'],
-      ['bpmn', 'BPMN'],
-      ['knowledge graph', 'Knowledge graph'],
-      ['sysml', 'SysML'],
-      ['owl', 'OWL'],
-      ['rdf', 'RDF'],
-      ['standards', 'Standards'],
-      ['complexity', 'Complexity'],
-      ['artificial intelligence', 'Artificial intelligence'],
-      ['digital twin', 'Digital twin'],
-      ['modeling', 'Modeling'],
-      ['enterprise', 'Enterprise']
-    ];
+    const labels = concepts.map(c => [c.key, fr ? c.fr : c.en]);
 
     const svg = root.querySelector('#network');
     const pairsContainer = root.querySelector('#pairs');
@@ -182,7 +164,7 @@ const fr = Astro.props.lang === 'fr';
       articleContainer.replaceChildren();
 
       const filtered = docs.filter(doc =>
-        terms.every(term => doc.searchable.includes(term))
+        terms.every(term => containsQuery(doc.searchable, term))
       );
 
       heading.textContent = terms.map(term =>
@@ -225,7 +207,7 @@ const fr = Astro.props.lang === 'fr';
 
       const nodes = labels.map(([key, name]) => ({
         key, name,
-        docs: documents.filter(d => d.searchable.includes(key))
+        docs: documents.filter(d => containsQuery(d.searchable, key))
       })).filter(node => node.docs.length > 0)
         .sort((a, b) => b.docs.length - a.docs.length)
         .slice(0, 16);
@@ -238,8 +220,8 @@ const fr = Astro.props.lang === 'fr';
           const a = nodes[i], b = nodes[j];
 
           const intersection = documents.filter(doc =>
-            doc.searchable.includes(a.key) &&
-            doc.searchable.includes(b.key)
+            containsQuery(doc.searchable, a.key) &&
+            containsQuery(doc.searchable, b.key)
           ).length;
 
           if (intersection < threshold) continue;

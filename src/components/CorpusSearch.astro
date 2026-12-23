@@ -29,7 +29,7 @@ const fr = Astro.props.lang === 'fr';
       {fr ? 'Termes ou expressions, séparés par ;' : 'Terms or phrases, separated by ;'}
     </label>
     <textarea id="terms" rows="2"
-      placeholder="ontology; interoperability; ArchiMate"></textarea>
+      placeholder={fr ? "ontologie; interopérabilité; ArchiMate" : "ontology; interoperability; ArchiMate"}></textarea>
 
     <div class="options">
       <fieldset>
@@ -74,6 +74,7 @@ const fr = Astro.props.lang === 'fr';
 </main>
 
 <script>
+  import { concepts, containsQuery, occurrences } from '../lib/concept-lexicon.mjs';
   const root = document.querySelector('[data-bb-search]');
   if (root) {
     const fr = root.getAttribute('data-lang') === 'fr';
@@ -122,13 +123,13 @@ const fr = Astro.props.lang === 'fr';
       const units = searchableUnits(doc, scope);
       if (scope === 'paragraph') {
         return units.some(text => operator === 'AND'
-          ? terms.every(term => text.includes(term))
-          : terms.some(term => text.includes(term)));
+          ? terms.every(term => containsQuery(text, term))
+          : terms.some(term => containsQuery(text, term)));
       }
       const text = units[0];
       return operator === 'AND'
-        ? terms.every(term => text.includes(term))
-        : terms.some(term => text.includes(term));
+        ? terms.every(term => containsQuery(text, term))
+        : terms.some(term => containsQuery(text, term));
     }
 
     function element(tag, text, className) {
@@ -157,7 +158,7 @@ const fr = Astro.props.lang === 'fr';
         test(doc, terms, operator, scope)
       ).sort((a, b) => {
         const score = doc => terms.reduce((sum, term) =>
-          sum + countOccurrences(articleText(doc), term), 0);
+          sum + occurrences(articleText(doc), term), 0);
         return score(b) - score(a);
       });
 
@@ -181,7 +182,7 @@ const fr = Astro.props.lang === 'fr';
         card.append(metadata);
 
         const matching = doc.paragraphs.find(p =>
-          terms.some(t => normalized(p).includes(t))
+          terms.some(t => containsQuery(normalized(p), t))
         );
 
         const preview = matching || doc.excerpt || '';
@@ -212,8 +213,8 @@ const fr = Astro.props.lang === 'fr';
         for (let j = i + 1; j < terms.length; j++) {
           const a = terms[i], b = terms[j];
 
-          const containsA = doc => articleText(doc).includes(a);
-          const containsB = doc => articleText(doc).includes(b);
+          const containsA = doc => containsQuery(articleText(doc), a);
+          const containsB = doc => containsQuery(articleText(doc), b);
           const nA = documents.filter(containsA).length;
           const nB = documents.filter(containsB).length;
           const bothDocs = documents.filter(doc =>
@@ -224,7 +225,7 @@ const fr = Astro.props.lang === 'fr';
 
           const sameParagraph = documents.filter(doc =>
             searchableUnits(doc, 'paragraph')
-              .some(p => p.includes(a) && p.includes(b))
+              .some(p => containsQuery(p, a) && containsQuery(p, b))
           ).length;
 
           const line = element('p', undefined, 'pair');
