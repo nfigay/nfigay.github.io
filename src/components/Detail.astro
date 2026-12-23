@@ -68,8 +68,8 @@ const content = {
   },
   explorations: {
     en: {
-      title: 'Interactive explorations',
-      intro: 'Research becomes navigable and executable through composite semantic graphs, models, visualizations and experimental applications.',
+      title: 'Applications and experiments',
+      intro: 'Access experimental applications and educational resources directly.',
       cards: [
         ['Semantic Cartography & Composite Graphs',
          'Exploration of interconnected, heterogeneous and context-dependent representations.'],
@@ -82,8 +82,8 @@ const content = {
       ]
     },
     fr: {
-      title: 'Explorations interactives',
-      intro: 'Explorer et expérimenter les travaux à travers des graphes sémantiques composites, des modèles, des visualisations et des applications.',
+      title: 'Applications et expérimentations',
+      intro: 'Accéder directement aux applications expérimentales et aux ressources pédagogiques de Beyond Babel.',
       cards: [
         ['Cartographie sémantique et graphes composites',
          'Exploration de représentations hétérogènes, contextualisées et interconnectées.'],
@@ -151,6 +151,7 @@ const apps = section === 'explorations'
   {section === "about" && <ScientificIdentity lang={lang} detailed />}
 
   {section === "about" && <ExtendedAbout lang={lang} />}
+  {section !== 'explorations' && (
   <section class="section light">
     <div class="container detail-grid">
       {data.cards.map((card, i) => (
@@ -168,6 +169,7 @@ const apps = section === 'explorations'
     </div>
   </section>
 
+  )}
   {section === 'about' && (
     <section class="section dark">
       <div class="container">
@@ -187,14 +189,14 @@ const apps = section === 'explorations'
   {section === 'explorations' && (
     <section class="section dark">
       <div class="container">
-        <h2>{fr ? 'Applications et formations' : 'Applications & training'}</h2>
+        <h2>{fr ? 'Applications et expérimentations' : 'Applications and experiments'}</h2>
         <p class="section-intro">
           {fr
             ? 'Accès aux applications et aux formations, avec leurs dépôts de code source.'
             : 'Access applications and training resources, with their source repositories.'}
         </p>
         <div class="project-grid">
-          {apps.map((app) => (
+          {apps.filter((app) => app.name !== 'Training').map((app) => (
              <article class="project-card">
                <h3>{app.name}</h3>
                <p>{fr ? app.fr : app.en}</p>
@@ -214,6 +216,39 @@ const apps = section === 'explorations'
   )}
 {section === "publications" && <PublicationCatalogue lang={lang} />}
 {section === 'publications' && <SourceCatalogues lang={lang} kind="articles" />}
+
+  {section === 'explorations' && (
+    <section class="section light">
+      <div class="container">
+        <h2>
+          {fr
+            ? 'Formations et ressources pédagogiques'
+            : 'Training and educational resources'}
+        </h2>
+        <p class="section-intro">
+          {fr
+            ? 'Catalogue des formations et supports pédagogiques.'
+            : 'Catalogue of courses and educational materials.'}
+        </p>
+        <div class="project-grid">
+          {apps.filter((app) => app.name === 'Training').map((app) => (
+            <article class="project-card">
+              <h3>{app.name}</h3>
+              <p>{fr ? app.fr : app.en}</p>
+              <a href={app.url} target="_blank"
+                 rel="noopener noreferrer">
+                {fr ? 'Ouvrir le catalogue' : 'Open catalogue'} ↗
+              </a>
+              <a href={app.source} target="_blank"
+                 rel="noopener noreferrer">
+                {fr ? 'Code source' : 'Source code'} ↗
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 {section === 'explorations' && <SourceCatalogues lang={lang} kind="projects" />}
 </main>
 
