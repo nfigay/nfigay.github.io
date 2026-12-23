@@ -1,0 +1,495 @@
+---
+const fr = Astro.props.lang === 'fr';
+---
+
+<main class="bb-map" data-concept-map data-lang={fr ? 'fr' : 'en'}>
+  <nav>
+    <a href={fr ? '/fr/' : '/'}>Beyond Babel</a>
+    <span> / </span>
+    <a href={fr ? '/fr/search/' : '/search/'}>
+      {fr ? 'Recherche avancée' : 'Advanced search'}
+    </a>
+    <span class="languages">
+      <a href="/concept-map/">EN</a> ·
+      <a href="/fr/concept-map/">FR</a>
+    </span>
+  </nav>
+
+  <h1>{fr ? 'Cartographie des concepts' : 'Concept cartography'}</h1>
+
+  <p class="introduction">
+    {fr
+      ? 'Explorer les cooccurrences des concepts dans les publications Beyond Babel.'
+      : 'Explore concept co-occurrences across Beyond Babel publications.'}
+  </p>
+
+  <section class="panel controls">
+    <label>
+      <input id="full-only" type="checkbox" />
+      {fr ? 'Articles avec texte intégral uniquement'
+          : 'Full-text articles only'}
+    </label>
+
+    <label for="min-common">
+      {fr ? 'Articles communs minimum' : 'Minimum shared articles'}
+    </label>
+
+    <select id="min-common">
+      <option value="1">1</option>
+      <option value="2" selected>2</option>
+      <option value="3">3</option>
+      <option value="5">5</option>
+      <option value="10">10</option>
+    </select>
+
+    <p id="coverage" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel">
+    <h2>{fr ? 'Réseau documentaire' : 'Documentary network'}</h2>
+
+    <p class="note">
+      {fr
+        ? 'Cliquer sur un nœud pour voir ses articles, ou sur une relation pour afficher les articles communs. La taille des nœuds reflète leur fréquence documentaire.'
+        : 'Select a node to see its articles, or an edge to see shared articles. Node size reflects document frequency.'}
+    </p>
+
+    <div class="visualization">
+      <svg id="network" viewBox="0 0 900 640"
+        role="img"
+        aria-label={fr
+          ? 'Réseau interactif de cooccurrences entre concepts'
+          : 'Interactive network of concept co-occurrences'}>
+      </svg>
+    </div>
+
+    <p class="note">
+      {fr
+        ? 'Les liens représentent une présence conjointe dans un article, et non une relation sémantique démontrée.'
+        : 'Links indicate co-presence in an article, not a proven semantic relationship.'}
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>{fr ? 'Relations les plus fréquentes' : 'Most frequent pairs'}</h2>
+    <div id="pairs"></div>
+  </section>
+
+  <section class="panel">
+    <h2 id="selection-heading">
+      {fr ? 'Articles associés' : 'Associated articles'}
+    </h2>
+    <div id="articles"></div>
+  </section>
+
+  <section class="panel">
+    <h2>{fr ? 'Méthodologie' : 'Methodology'}</h2>
+    <p>
+      {fr
+        ? 'Les termes sont recherchés sans distinction de casse ni d’accents. Les résultats sont des correspondances lexicales, sans désambiguïsation automatique. Les articles non enrichis sont analysés à partir de leur titre et de leur résumé uniquement.'
+        : 'Terms are matched case-insensitively and without accents. Results are lexical matches, without automated sense disambiguation. Non-enriched articles are analyzed using their titles and excerpts only.'}
+    </p>
+    <p>
+      {fr
+        ? 'L’indice de Jaccard est le nombre d’articles communs divisé par le nombre d’articles contenant au moins l’un des deux termes.'
+        : 'The Jaccard index is the number of shared articles divided by the number containing either term.'}
+    </p>
+  </section>
+</main>
+
+<script>
+  const root = document.querySelector('[data-concept-map]');
+
+  if (root) {
+    const fr = root.dataset.lang === 'fr';
+
+    const labels = [
+      ['ontology', 'Ontology'],
+      ['interoperability', 'Interoperability'],
+      ['semantic', 'Semantic'],
+      ['architecture', 'Architecture'],
+      ['archimate', 'ArchiMate'],
+      ['plm', 'PLM'],
+      ['mbse', 'MBSE'],
+      ['bpmn', 'BPMN'],
+      ['knowledge graph', 'Knowledge graph'],
+      ['sysml', 'SysML'],
+      ['owl', 'OWL'],
+      ['rdf', 'RDF'],
+      ['standards', 'Standards'],
+      ['complexity', 'Complexity'],
+      ['artificial intelligence', 'Artificial intelligence'],
+      ['digital twin', 'Digital twin'],
+      ['modeling', 'Modeling'],
+      ['enterprise', 'Enterprise']
+    ];
+
+    const svg = root.querySelector('#network');
+    const pairsContainer = root.querySelector('#pairs');
+    const articleContainer = root.querySelector('#articles');
+    const coverage = root.querySelector('#coverage');
+    const heading = root.querySelector('#selection-heading');
+    const fullOnly = root.querySelector('#full-only');
+    const minCommon = root.querySelector('#min-common');
+
+    let corpus = [];
+    let selected = null;
+
+    const normalize = value => String(value || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLocaleLowerCase();
+
+    const createSvg = (name, attributes, parent) => {
+      const element = document.createElementNS(
+        'http://www.w3.org/2000/svg', name
+      );
+
+      for (const [key, value] of Object.entries(attributes)) {
+        element.setAttribute(key, String(value));
+      }
+
+      parent.append(element);
+      return element;
+    };
+
+    const create = (tag, text, parent) => {
+      const element = document.createElement(tag);
+      if (text !== undefined) element.textContent = text;
+      if (parent) parent.append(element);
+      return element;
+    };
+
+    const articleLink = document => {
+      const container = create('div', undefined, articleContainer);
+      container.className = 'article-result';
+
+      const link = create('a', document.title, container);
+      link.href = fr ? document.urlFr : document.url;
+
+      const status = create('small',
+        document.full
+          ? (fr ? 'Texte intégral' : 'Full text')
+          : (fr ? 'Titre et résumé' : 'Title and excerpt'),
+        container
+      );
+
+      return { container, status };
+    };
+
+    function showDocuments(terms, docs) {
+      selected = terms;
+      articleContainer.replaceChildren();
+
+      const filtered = docs.filter(doc =>
+        terms.every(term => doc.searchable.includes(term))
+      );
+
+      heading.textContent = terms.map(term =>
+        labels.find(item => item[0] === term)?.[1] || term
+      ).join(' + ') + ` — ${filtered.length} ` +
+      (fr ? 'articles' : 'articles');
+
+      if (!filtered.length) {
+        create('p', fr ? 'Aucun article.' : 'No articles.',
+          articleContainer);
+        return;
+      }
+
+      for (const document of filtered.slice(0, 60)) {
+        articleLink(document);
+      }
+
+      if (filtered.length > 60) {
+        create('p',
+          fr ? 'Affichage limité aux 60 premiers articles.'
+             : 'Showing the first 60 articles.',
+          articleContainer);
+      }
+    }
+
+    function redraw() {
+      const documents = corpus
+        .filter(doc => !fullOnly.checked || doc.full)
+        .map(doc => ({
+          ...doc,
+          searchable: normalize(
+            [doc.title, doc.excerpt, ...(doc.paragraphs || [])].join(' ')
+          )
+        }));
+
+      coverage.textContent = `${documents.length} ` +
+        (fr ? 'articles analysés' : 'articles analyzed') +
+        ` — ${documents.filter(d => d.full).length} ` +
+        (fr ? 'avec texte intégral' : 'with full text');
+
+      const nodes = labels.map(([key, name]) => ({
+        key, name,
+        docs: documents.filter(d => d.searchable.includes(key))
+      })).filter(node => node.docs.length > 0)
+        .sort((a, b) => b.docs.length - a.docs.length)
+        .slice(0, 16);
+
+      const threshold = Number(minCommon.value);
+      const edges = [];
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+
+          const intersection = documents.filter(doc =>
+            doc.searchable.includes(a.key) &&
+            doc.searchable.includes(b.key)
+          ).length;
+
+          if (intersection < threshold) continue;
+
+          const union = a.docs.length + b.docs.length - intersection;
+
+          edges.push({
+            a, b, count: intersection,
+            jaccard: union ? intersection / union : 0
+          });
+        }
+      }
+
+      edges.sort((a, b) => b.count - a.count);
+
+      svg.replaceChildren();
+      pairsContainer.replaceChildren();
+
+      const positions = new Map();
+
+      nodes.forEach((node, i) => {
+        const angle = 2 * Math.PI * i / nodes.length - Math.PI / 2;
+
+        positions.set(node.key, {
+          x: 450 + 335 * Math.cos(angle),
+          y: 318 + 245 * Math.sin(angle)
+        });
+      });
+
+      for (const edge of edges) {
+        const from = positions.get(edge.a.key);
+        const to = positions.get(edge.b.key);
+
+        const line = createSvg('line', {
+          x1: from.x, y1: from.y,
+          x2: to.x, y2: to.y,
+          stroke: '#5e8dae',
+          'stroke-width': Math.min(7, 1 + edge.count / 7),
+          'stroke-opacity': '.25',
+          tabindex: 0,
+          role: 'button',
+          'aria-label': `${edge.a.name}, ${edge.b.name}: ${edge.count}`
+        }, svg);
+
+        const activate = () =>
+          showDocuments([edge.a.key, edge.b.key], documents);
+
+        line.addEventListener('click', activate);
+        line.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            activate();
+          }
+        });
+
+        const title = createSvg('title', {}, line);
+        title.textContent =
+          `${edge.a.name} + ${edge.b.name}: ${edge.count}`;
+      }
+
+      for (const node of nodes) {
+        const pos = positions.get(node.key);
+
+        const group = createSvg('g', {
+          tabindex: 0,
+          role: 'button',
+          'aria-label': `${node.name}: ${node.docs.length}`,
+          style: 'cursor:pointer'
+        }, svg);
+
+        const radius = Math.min(
+          29,
+          11 + Math.sqrt(node.docs.length) * 1.7
+        );
+
+        createSvg('circle', {
+          cx: pos.x, cy: pos.y, r: radius,
+          fill: '#17639e', stroke: '#ffffff',
+          'stroke-width': 3
+        }, group);
+
+        const value = createSvg('text', {
+          x: pos.x, y: pos.y + 4,
+          fill: 'white', 'text-anchor': 'middle',
+          'font-size': 12, 'font-weight': 700
+        }, group);
+        value.textContent = node.docs.length;
+
+        const label = createSvg('text', {
+          x: pos.x,
+          y: pos.y + radius + 17,
+          fill: '#24364a', 'text-anchor': 'middle',
+          'font-size': 13
+        }, group);
+        label.textContent = node.name;
+
+        const activate = () =>
+          showDocuments([node.key], documents);
+
+        group.addEventListener('click', activate);
+        group.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            activate();
+          }
+        });
+      }
+
+      for (const edge of edges.slice(0, 25)) {
+        const button = create('button', undefined, pairsContainer);
+        button.type = 'button';
+        button.className = 'pair-button';
+
+        button.textContent =
+          `${edge.a.name} + ${edge.b.name} — ` +
+          `${edge.count} articles · Jaccard ${edge.jaccard.toFixed(3)}`;
+
+        button.addEventListener('click', () =>
+          showDocuments([edge.a.key, edge.b.key], documents)
+        );
+      }
+
+      if (!edges.length) {
+        create('p',
+          fr ? 'Aucune relation pour ce seuil.'
+             : 'No pairs meet this threshold.',
+          pairsContainer);
+      }
+
+      if (selected) {
+        showDocuments(selected, documents);
+      } else if (edges.length) {
+        showDocuments([edges[0].a.key, edges[0].b.key], documents);
+      } else if (nodes.length) {
+        showDocuments([nodes[0].key], documents);
+      }
+    }
+
+    fullOnly.addEventListener('change', redraw);
+    minCommon.addEventListener('change', redraw);
+
+    fetch('/search-corpus.json')
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then(data => {
+        corpus = data;
+        redraw();
+      })
+      .catch(error => {
+        coverage.textContent =
+          (fr ? 'Erreur de chargement : ' : 'Load error: ') +
+          error.message;
+      });
+  }
+</script>
+
+<style is:global>
+  body {
+    margin: 0;
+    background: #f7f8fb;
+    color: #202b3c;
+    font: 16px/1.6 system-ui, -apple-system, sans-serif;
+  }
+
+  .bb-map {
+    max-width: 1100px;
+    margin: auto;
+    padding: 2rem 1.25rem 5rem;
+  }
+
+  .bb-map nav { margin-bottom: 2rem; }
+  .bb-map a { color: #17639e; }
+  .bb-map .languages { float: right; }
+
+  .bb-map h1 {
+    font-size: clamp(2rem,4vw,3rem);
+    margin-bottom: .4rem;
+  }
+
+  .bb-map h2 { font-size: 1.35rem; }
+  .bb-map .introduction,
+  .bb-map .note { color: #64748b; }
+
+  .bb-map .panel {
+    background: #fff;
+    border: 1px solid #e0e5ed;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.2rem 0;
+  }
+
+  .bb-map .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .bb-map select {
+    font: inherit;
+    padding: .3rem;
+  }
+
+  .bb-map #coverage { width: 100%; margin: 0; }
+
+  .bb-map .visualization {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .bb-map svg {
+    display: block;
+    width: 100%;
+    min-width: 650px;
+    height: auto;
+  }
+
+  .bb-map svg line { cursor: pointer; }
+  .bb-map svg line:hover,
+  .bb-map svg line:focus { stroke-opacity: .9; }
+
+  .bb-map .pair-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #e5e9ef;
+    padding: .7rem .2rem;
+    cursor: pointer;
+    color: #17639e;
+    font: inherit;
+  }
+
+  .bb-map .pair-button:hover,
+  .bb-map .pair-button:focus {
+    background: #edf5fb;
+  }
+
+  .bb-map .article-result {
+    border-bottom: 1px solid #e5e9ef;
+    padding: .7rem 0;
+  }
+
+  .bb-map .article-result a {
+    display: block;
+    font-weight: 600;
+  }
+
+  .bb-map .article-result small { color: #64748b; }
+</style>

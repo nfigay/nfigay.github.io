@@ -8,6 +8,10 @@ const fr = Astro.props.lang === 'fr';
     <a href={fr ? '/fr/publications/' : '/publications/'}>
       {fr ? 'Publications' : 'Publications'}
     </a>
+    <a href={fr ? '/fr/concept-map/' : '/concept-map/'}>
+      {fr ? 'Cartographie des concepts' : 'Concept map'}
+    </a>
+    <span> · </span>
     <span class="langs">
       <a href="/search/">EN</a> · <a href="/fr/search/">FR</a>
     </span>
