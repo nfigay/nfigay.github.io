@@ -1,0 +1,33 @@
+---
+const { lang='en' } = Astro.props;
+const fr=lang==='fr';
+const paragraphs = fr ? [
+  "Je travaille sur l’interopérabilité sémantique et la souveraineté dans les systèmes industriels complexes, en étudiant la façon dont les organisations échangent leurs modèles numériques, coordonnent leurs activités et collaborent tout en préservant le sens, l’autonomie et la maîtrise.",
+  "Ces travaux se situent à l’intersection de l’architecture d’entreprise, de l’ingénierie système basée sur les modèles (MBSE), des normes de données industrielles (écosystèmes PLM) et de l’interopérabilité opérationnelle continue.",
+  "Mes activités relient recherche et ingénierie industrielles chez Airbus Defence and Space, normalisation internationale (ASD SSG, ISO TC 184/SC 4) et échanges académiques grâce à mon affiliation au LIRIS comme collaborateur externe.",
+  "La question centrale qui guide mon travail est simple, mais difficile : comment permettre à des systèmes complexes d’interopérer sans effacer leurs différences ?",
+  "Cette question m’a conduit à explorer la cartographie sémantique, approfondie dans Inhabiting Babel et étudiée à travers des expérimentations open source comme ArchiCG et BPMNSM (Semantic Process Mediator). Ces outils offrent des approches complémentaires de la médiation sémantique, des représentations hétérogènes et de l’interopérabilité opérationnelle.",
+  "Plus récemment, j’étudie la collaboration humain–IA dans l’ingénierie logicielle et système, en utilisant BPMNSM comme environnement expérimental. Au-delà du développement assisté par IA, j’évalue la pertinence et les limites des technologies et des répartitions de tâches, en prêtant attention à l’autorité, à la responsabilité, à l’imputabilité, à la vérification fondée sur des preuves et aux enjeux de vérification et validation (V&V) formelles.",
+  "À travers ces activités, je cherche à relier recherche conceptuelle, pratique industrielle, normes ouvertes, expérimentation technologique et dialogue interdisciplinaire.",
+  "Je partage régulièrement des réflexions et résultats expérimentaux avec des ingénieurs, chercheurs, communautés de normalisation et décideurs engagés dans des transformations numériques complexes."
+] : [
+  "I work on semantic interoperability and sovereignty in complex industrial systems, focusing on how organisations exchange digital models, coordinate activities, and collaborate while preserving meaning, autonomy, and control.",
+  "This work sits at the intersection of enterprise architecture, model-based systems engineering (MBSE), industrial data standards (PLM ecosystems), and continuous operational interoperability.",
+  "My activities connect industrial research and engineering at Airbus Defence and Space, international standardisation (ASD SSG, ISO TC 184/SC 4), and academic exchanges through my affiliation with LIRIS as an external collaborator.",
+  "The central question driving my work is simple but difficult: how can complex systems interoperate without collapsing their differences?",
+  "This question has led me to explore semantic cartography, developed further in Inhabiting Babel and investigated through open-source experiments such as ArchiCG and BPMNSM (Semantic Process Mediator). These tools provide complementary ways to explore semantic mediation, heterogeneous representations, and operational interoperability.",
+  "More recently, I have also been investigating human–AI collaboration in software and systems engineering, using BPMNSM as an experimental setting. My focus extends beyond AI-assisted development to evaluating the relevance and limitations of different technologies and task-sharing arrangements, with particular attention to authority, responsibility, accountability, evidence-based verification, and the longer-term challenges of formal verification and validation (V&V).",
+  "Across these activities, I seek to connect conceptual research, industrial practice, open standards, technological experimentation, and interdisciplinary dialogue.",
+  "I regularly share reflections and experimental findings with engineers, researchers, standardisation communities, and decision-makers working on complex digital transformations."
+];
+---
+<section class="bb-extended-about" aria-label={fr?'À propos — parcours détaillé':'About — detailed background'}>
+  <div class="container">
+    <div class="bb-about-profile">
+      <img src="/images/nicolas-figay.webp" width="144" height="144" alt="Portrait de Nicolas Figay" loading="lazy" />
+      <div><p class="section-number">ABOUT / NICOLAS FIGAY</p><h2>{fr?'Parcours et démarche':'Background & approach'}</h2><p class="bb-about-claim">{fr?'Comment faire interopérer des systèmes complexes sans effacer leurs différences ?':'How can complex systems interoperate without collapsing their differences?'}</p></div>
+    </div>
+    <div class="bb-about-text">{paragraphs.map(p=><p>{p}</p>)}</div>
+    <p class="bb-disclaimer">{fr?'Ces propos sont personnels et ne constituent pas une position officielle des organisations mentionnées. Aucun résultat industriel confidentiel n’est présenté.':'These views are personal, do not represent official positions of the organisations mentioned, and disclose no confidential industrial results.'}</p>
+  </div>
+</section>

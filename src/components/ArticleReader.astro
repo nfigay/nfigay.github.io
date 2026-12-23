@@ -1,0 +1,477 @@
+---
+import { articlePath } from '../lib/article-urls.mjs';
+
+const {
+  article,
+  body = null,
+  lang = 'en'
+} = Astro.props;
+
+const fr = lang === 'fr';
+
+const backUrl = fr ? '/fr/publications/' : '/publications/';
+const original = article.url || null;
+const full = Boolean(body?.html);
+const title = article.title;
+const description = full
+  ? (fr ? 'Texte intégral' : 'Full text')
+  : (fr ? 'Extrait uniquement' : 'Excerpt only');
+---
+
+<html lang={fr ? 'fr' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+    <meta name="description"
+          content={article.excerpt || title} />
+    <title>{title} — Beyond Babel</title>
+    <link rel="canonical"
+          href={'https://beyondbabel.net' + articlePath(article, lang)} />
+    <style>
+      :root {
+        font-family: system-ui, -apple-system, sans-serif;
+        color: #23384d;
+        background: #f6f8fb;
+      }
+      body { margin: 0; }
+      header {
+        background: #fff;
+        border-bottom: 1px solid #dce5eb;
+      }
+      .bar {
+        max-width: 930px;
+        margin: auto;
+        padding: 18px 22px;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      a { color: #087c86; }
+      header a { text-decoration: none; font-weight: 650; }
+      main {
+        max-width: 830px;
+        margin: 35px auto 80px;
+        padding: 0 22px;
+      }
+      .article {
+        background: white;
+        border: 1px solid #dce5eb;
+        border-radius: 16px;
+        padding: clamp(22px,5vw,55px);
+      }
+      .eyebrow {
+        color: #087c86;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+      }
+      h1 {
+        font-size: clamp(28px,4.2vw,45px);
+        line-height: 1.18;
+        letter-spacing: -.025em;
+      }
+      .author { color: #526579; }
+      .status {
+        display: inline-block;
+        padding: 7px 12px;
+        background: #e7f2f1;
+        border-radius: 20px;
+        color: #176f78;
+        font-size: 13px;
+      }
+      .body {
+        margin-top: 40px;
+        font-size: 17px;
+        line-height: 1.85;
+        overflow-wrap: anywhere;
+      }
+      .body h2,.body h3 {
+        line-height: 1.3;
+        margin-top: 2em;
+      }
+      .body img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 20px auto;
+      }
+      .body figure { margin: 25px 0; }
+      .body blockquote {
+        border-left: 4px solid #16858d;
+        padding-left: 18px;
+        margin-left: 0;
+      }
+      .body a { overflow-wrap: anywhere; }
+      .excerpt {
+        background: #f2f7f9;
+        border-radius: 10px;
+        padding: 20px;
+        line-height: 1.7;
+        margin-top: 30px;
+      }
+      .source {
+        margin-top: 35px;
+        padding-top: 20px;
+        border-top: 1px solid #dce5eb;
+      }
+    </style>
+
+<style is:global>
+  /* bb-article-responsive */
+
+  .article,
+  .article .body {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .article .body,
+  .article .body * {
+    box-sizing: border-box;
+  }
+
+  .article .body figure,
+  .article .body picture,
+  .article .body img,
+  .article .body video,
+  .article .body svg {
+    max-width: 100% !important;
+  }
+
+  .article .body figure {
+    width: 100%;
+    margin: 1.8rem 0;
+  }
+
+  .article .body img {
+    display: block;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  .article .body figcaption {
+    text-align: center;
+    font-size: .9rem;
+    color: #64788a;
+    margin-top: .5rem;
+  }
+
+  .article .body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .article .body {
+    overflow-wrap: anywhere;
+  }
+
+  .bb-article-cover {
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  .bb-article-cover img {
+    display: block;
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+</style>
+
+<style is:global>
+  /* bb-editorial-fidelity-v07 */
+
+  /* Hiérarchie du texte */
+  .article .body {
+    line-height: 1.75;
+    overflow-wrap: break-word;
+  }
+
+  .article .body h2,
+  .article .body h3,
+  .article .body h4,
+  .article .body h5 {
+    line-height: 1.3;
+    margin-top: 2rem;
+    margin-bottom: .85rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .article .body p {
+    margin-top: .8rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Listes */
+  .article .body ul,
+  .article .body ol {
+    display: block;
+    padding-left: 1.8rem;
+    margin: 1rem 0 1.4rem;
+  }
+
+  .article .body ul {
+    list-style: disc outside;
+  }
+
+  .article .body ol {
+    list-style: decimal outside;
+  }
+
+  .article .body ul ul {
+    list-style: circle outside;
+  }
+
+  .article .body ol ol {
+    list-style: lower-alpha outside;
+  }
+
+  .article .body li {
+    display: list-item;
+    padding-left: .2rem;
+    margin: .4rem 0;
+  }
+
+  .article .body li::marker {
+    color: #426c91;
+  }
+
+  /* Citations et notes sémantiques */
+  .article .body blockquote {
+    margin: 1.6rem 0;
+    padding: 1rem 1.35rem;
+    border-left: 4px solid #6b90b1;
+    border-radius: 0 8px 8px 0;
+    background: #f1f5f9;
+    color: #34495c;
+    font-style: normal;
+  }
+
+  .article .body blockquote p:last-child {
+    margin-bottom: 0;
+  }
+
+  .article .body aside,
+  .article .body .footnotes {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid #d6e0e9;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: .94em;
+  }
+
+  .article .body sup {
+    line-height: 0;
+    font-size: .75em;
+  }
+
+  /* Code dans le texte */
+  .article .body :not(pre) > code,
+  .article .body :not(pre) > kbd,
+  .article .body :not(pre) > samp {
+    padding: .12em .36em;
+    border: 1px solid #dce5ed;
+    border-radius: 4px;
+    background: #edf3f8;
+    color: #254761;
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo,
+      Monaco, Consolas, monospace;
+    font-size: .88em;
+    overflow-wrap: anywhere;
+  }
+
+  /* Code multiligne */
+  .article .body pre {
+    box-sizing: border-box;
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 1.5rem 0;
+    padding: 1.15rem 1.3rem;
+    border: 1px solid #243b52;
+    border-radius: 10px;
+    background: #142638;
+    color: #e8f1fa;
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo,
+      Monaco, Consolas, monospace;
+    font-size: .9rem;
+    line-height: 1.6;
+    tab-size: 2;
+    white-space: pre;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .article .body pre code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    white-space: inherit;
+  }
+
+  /* Tableaux */
+  .article .body table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .article .body th,
+  .article .body td {
+    border: 1px solid #d7e1e9;
+    padding: .65rem .85rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .article .body th {
+    background: #edf3f8;
+    font-weight: 650;
+  }
+
+  @media (max-width: 600px) {
+    .article .body pre {
+      padding: .9rem;
+      font-size: .82rem;
+    }
+
+    .article .body ul,
+    .article .body ol {
+      padding-left: 1.35rem;
+    }
+  }
+</style>
+
+<style is:global>
+  /* bb-source-emphasis-v07 */
+  .article .body .bb-source-bold {
+    font-weight: 700;
+  }
+  .article .body .bb-source-italic {
+    font-style: italic;
+  }
+  .article .body .bb-source-underline {
+    text-decoration: underline;
+  }
+  .article .body .bb-source-strike {
+    text-decoration: line-through;
+  }
+</style>
+
+<style is:global>
+  /* bb-multimedia-v09 */
+
+  .article .body .bb-video {
+    max-width: 100%;
+    margin: 2rem 0;
+  }
+
+  .article .body .bb-video iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+    border-radius: 10px;
+    background: #142638;
+  }
+
+  .article .body .bb-media-source {
+    margin: .55rem 0 0;
+    text-align: right;
+    font-size: .85rem;
+  }
+
+  .article .body .bb-media-link {
+    max-width: 100%;
+    margin: 1.8rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid #d6e0e9;
+    border-radius: 10px;
+    background: #f3f7fa;
+  }
+
+  .article .body .bb-media-link p {
+    margin: 0 0 .45rem;
+    font-weight: 600;
+  }
+</style>
+</head>
+  <body>
+    <header>
+      <nav class="bar" aria-label="Navigation">
+        <a href={fr ? '/fr/' : '/'}>✳ Beyond Babel</a>
+        <a href={backUrl}>
+          {fr ? '← Articles et publications' : '← Articles & publications'}
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="article">
+        <p class="eyebrow">Beyond Babel · Article</p>
+        <h1>{title}</h1>
+        <p class="author">Dr Nicolas Figay</p>
+        <span class="status">{description}</span>
+
+        {full ? (
+
+          <>
+{body.coverImage && (
+            <figure class="bb-article-cover">
+              <img src={body.coverImage} alt={title} />
+            </figure>
+          )}
+          <div class="body" set:html={body.html} />
+          </>
+        ) : (
+          <div class="excerpt">
+            <strong>
+              {fr ? 'Extrait de la source' : 'Source excerpt'}
+            </strong>
+            <p>{article.excerpt}</p>
+            <p>
+              {fr
+                ? 'Le texte intégral n’a pas encore été importé.'
+                : 'The full article has not yet been imported.'}
+            </p>
+          </div>
+        )}
+
+        <div class="source">
+          {original ? (
+            <a href={original}
+               target="_blank"
+               rel="noopener noreferrer">
+              {fr
+                ? 'Consulter la publication originale ↗'
+                : 'Read the original publication ↗'}
+            </a>
+          ) : (
+            <p>
+              {fr
+                ? 'Lien vers la publication originale à retrouver.'
+                : 'Original publication URL not yet identified.'}
+            </p>
+          )}
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

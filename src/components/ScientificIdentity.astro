@@ -1,0 +1,56 @@
+---
+const { lang = 'en', detailed = false } = Astro.props;
+const fr = lang === 'fr';
+
+const content = fr ? {
+  role: 'Recherche · Ingénierie et interopérabilité',
+  intro: "Chercheur et expert en interopérabilité fondée sur les normes, les modèles et leur gestion, au croisement de la recherche et de l'ingénierie.",
+  context: "Mes activités s'inscrivent notamment dans des écosystèmes numériques d'affaires liés aux domaines industriels d'Airbus, ainsi qu'au sein de sociétés savantes, de communautés de normalisation et de groupes thématiques.",
+  detail: "Beyond Babel présente des contributions personnelles et des travaux publiables. Les activités professionnelles confidentielles n'y sont pas divulguées.",
+  link: 'Découvrir mon parcours',
+  tags: [
+    'PLM', 'MBSE', "Architecture d'entreprise",
+    'Model Management', 'Normes', 'Écosystèmes numériques'
+  ]
+} : {
+  role: 'Research · Engineering Interoperability',
+  intro: 'Researcher and interoperability expert working across standards, models and model management, at the intersection of scientific research and engineering.',
+  context: 'My activities include collaboration within digital business ecosystems related to Airbus industrial domains, scientific societies, standardization communities and thematic groups.',
+  detail: 'Beyond Babel presents personal contributions and publicly shareable research. Confidential professional activities are not disclosed.',
+  link: 'Explore my background',
+  tags: [
+    'PLM', 'MBSE', 'Enterprise Architecture',
+    'Model Management', 'Standards', 'Digital Ecosystems'
+  ]
+};
+---
+<section class:list={['scientific-identity', { 'identity-detailed': detailed }]}
+         aria-label={fr ? 'Identité scientifique' : 'Scientific identity'}>
+  <div class="identity-heading">
+    <img class="identity-symbol" src="/images/nicolas-figay.webp" width="80" height="80" alt="Nicolas Figay" />
+    <div>
+      <h2>Dr Nicolas Figay</h2>
+      <p class="identity-role">{content.role}</p>
+    </div>
+  </div>
+
+  <p>{content.intro}</p>
+
+  <div class="identity-tags">
+    {content.tags.map(tag => <span>{tag}</span>)}
+  </div>
+
+  {detailed && (
+    <>
+      <p>{content.context}</p>
+      <p class="identity-note">{content.detail}</p>
+    </>
+  )}
+
+  {!detailed && (
+    <a class="identity-link"
+       href={fr ? '/fr/about/' : '/about/'}>
+      {content.link} ↗
+    </a>
+  )}
+</section>

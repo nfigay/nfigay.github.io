@@ -1,0 +1,80 @@
+---
+import { nativeArticles } from '../lib/native-articles.mjs';
+import { articleSlug } from '../lib/article-urls.mjs';
+import { articlePath } from '../lib/article-urls.mjs';
+import articles from '../data/linkedin-articles.json';
+import projects from '../data/selected-projects.json';
+const { lang='en', kind='articles' } = Astro.props;
+const fr=lang==='fr';
+const isArticles=kind==='articles';
+const items=isArticles?articles:projects;
+const title=isArticles?(fr?'Articles et réflexions':'Articles & reflections'):(fr?'Projets et initiatives':'Projects & initiatives');
+const description=isArticles?
+(fr?'Titres et extraits issus de la liste d’articles fournie. Les URL, dates et références bibliographiques restent à compléter.':'Titles and excerpts from the supplied article list. URLs, dates and bibliographic references still require verification.'):
+(fr?'Historique de projets issu de votre liste fournie ; les périodes indiquées ne sont pas ici validées comme statut actuel.':'Project history from your supplied list; the stated date ranges are not independently validated as current status.');
+const searchLabel=fr?'Rechercher un titre ou un sujet':'Search title or topic';
+---
+<section class="section light bb-source-catalogue" data-catalogue={kind} aria-label={title}>
+ <div class="container">
+  <p class="section-number">{isArticles?'ARTICLES / IDEAS':'PROJECTS / ECOSYSTEMS'}</p>
+  <h2>{title}</h2><p class="section-intro">{description}</p>
+  <label class="bb-search-label">{searchLabel}
+   <input type="search" data-catalogue-search placeholder={fr?'Mot-clé…':'Keyword…'} autocomplete="off" />
+  </label>
+  <p class="bb-catalogue-count" data-count aria-live="polite"></p>
+  <div class="bb-catalogue-grid">
+   {items.map((item,index)=><article class="bb-source-item" data-item data-index={index} data-search={(isArticles?item.title+' '+item.excerpt:item.name+' '+item.summary).toLocaleLowerCase()}>
+    <span class="bb-source-meta">{isArticles?(fr?'Article · Lecture : ':'Article · Reading: ')+item.minutes+' min':item.period}</span>
+    <h3>{isArticles?item.title:item.name}</h3>
+
+    <p>{isArticles ? (nativeArticles[articleSlug(item)]?.intro || item.excerpt) : item.summary}</p>
+    {isArticles && (
+      <div class="bb-article-original-link">
+      <a class="bb-article-detail-link"
+         href={articlePath(item, fr ? 'fr' : 'en')}>
+        {fr ? 'Ouvrir la fiche Beyond Babel ↗'
+            : 'Open Beyond Babel article page ↗'}
+      </a>
+        {item.url ? (
+          <a href={item.url}
+             target="_blank"
+             rel="noopener noreferrer">
+            {fr ? 'Lire l’article original sur LinkedIn ↗'
+                : 'Read original article on LinkedIn ↗'}
+          </a>
+        ) : (
+          <a href="https://www.linkedin.com/pulse/all-articles-i-wrote-so-far-dr-nicolas-figay-hdr-v9dbe/"
+             target="_blank"
+             rel="noopener noreferrer">
+            {fr ? 'Consulter l’index LinkedIn ↗'
+                : 'Browse the LinkedIn article index ↗'}
+          </a>
+        )}
+      </div>
+    )}
+
+   </article>)}
+  </div>
+  <button type="button" class="bb-load-more" data-more>{fr?'Afficher davantage':'Show more'}</button>
+ </div>
+</section>
+<script>
+ for(const root of document.querySelectorAll('[data-catalogue]')){
+  const input=root.querySelector('[data-catalogue-search]');
+  const rows=[...root.querySelectorAll('[data-item]')];
+  const count=root.querySelector('[data-count]');
+  const more=root.querySelector('[data-more]');
+  let limit=18;
+  function update(){
+   const q=input.value.toLocaleLowerCase().trim();
+   const matches=rows.filter(el=>el.dataset.search.includes(q));
+   rows.forEach(el=>{el.hidden=true;});
+   matches.slice(0,limit).forEach(el=>{el.hidden=false;});
+   count.textContent=matches.length+' / '+rows.length;
+   more.hidden=matches.length<=limit;
+  }
+  input.addEventListener('input',()=>{limit=18;update();});
+  more.addEventListener('click',()=>{limit+=30;update();});
+  update();
+ }
+</script>

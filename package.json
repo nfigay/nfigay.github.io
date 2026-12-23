@@ -15,7 +15,12 @@
   "license": "ISC",
   "devDependencies": {
     "astro": "^7.5.3",
-    "gh-pages": "^6.3.0"
+    "cheerio": "^1.2.0",
+    "gh-pages": "^6.3.0",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.4",
+    "sanitize-html": "^2.19.0",
+    "turndown": "^7.2.5"
   },
   "type": "module"
 }

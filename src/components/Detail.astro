@@ -1,5 +1,11 @@
 ---
 import '../styles/site.css';
+import '../styles/beyondbabel-content.css';
+import SourceCatalogues from './SourceCatalogues.astro';
+import ExtendedAbout from './ExtendedAbout.astro';
+import ScientificIdentity from './ScientificIdentity.astro';
+import PublicationCatalogue from './PublicationCatalogue.astro';
+import '../styles/scientific-identity.css';
 import '../styles/beyondbabel-light.css';
 
 const { lang = 'en', section = 'about' } = Astro.props;
@@ -145,6 +151,9 @@ const repos = section === 'explorations'
     </div>
   </section>
 
+  {section === "about" && <ScientificIdentity lang={lang} detailed />}
+
+  {section === "about" && <ExtendedAbout lang={lang} />}
   <section class="section light">
     <div class="container detail-grid">
       {data.cards.map((card, i) => (
@@ -200,6 +209,9 @@ const repos = section === 'explorations'
       </div>
     </section>
   )}
+{section === "publications" && <PublicationCatalogue lang={lang} />}
+{section === 'publications' && <SourceCatalogues lang={lang} kind="articles" />}
+{section === 'explorations' && <SourceCatalogues lang={lang} kind="projects" />}
 </main>
 
 <footer class="footer">

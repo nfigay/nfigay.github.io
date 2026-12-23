@@ -1,0 +1,302 @@
+---
+const fr = Astro.props.lang === 'fr';
+---
+<main class="bb-search" data-bb-search data-lang={fr ? 'fr' : 'en'}>
+  <nav>
+    <a href={fr ? '/fr/' : '/'}>Beyond Babel</a>
+    <span> / </span>
+    <a href={fr ? '/fr/publications/' : '/publications/'}>
+      {fr ? 'Publications' : 'Publications'}
+    </a>
+    <span class="langs">
+      <a href="/search/">EN</a> · <a href="/fr/search/">FR</a>
+    </span>
+  </nav>
+
+  <h1>{fr ? 'Explorer le corpus' : 'Explore the corpus'}</h1>
+  <p class="intro">
+    {fr
+      ? 'Recherche booléenne et analyse de cooccurrence dans les articles Beyond Babel.'
+      : 'Boolean search and term co-occurrence analysis across Beyond Babel articles.'}
+  </p>
+
+  <section class="search-panel" aria-label="Search parameters">
+    <label for="terms">
+      {fr ? 'Termes ou expressions, séparés par ;' : 'Terms or phrases, separated by ;'}
+    </label>
+    <textarea id="terms" rows="2"
+      placeholder="ontology; interoperability; ArchiMate"></textarea>
+
+    <div class="options">
+      <fieldset>
+        <legend>{fr ? 'Opérateur' : 'Operator'}</legend>
+        <label><input type="radio" name="operator" value="AND" checked /> AND</label>
+        <label><input type="radio" name="operator" value="OR" /> OR</label>
+      </fieldset>
+      <fieldset>
+        <legend>{fr ? 'Portée' : 'Scope'}</legend>
+        <label><input type="radio" name="scope" value="article" checked />
+          {fr ? 'Même article' : 'Same article'}</label>
+        <label><input type="radio" name="scope" value="paragraph" />
+          {fr ? 'Même paragraphe' : 'Same paragraph'}</label>
+      </fieldset>
+    </div>
+
+    <p class="hint">
+      {fr
+        ? 'Pour les articles non encore importés, seuls le titre et le résumé sont disponibles.'
+        : 'For articles not yet imported, only the title and excerpt are searchable.'}
+    </p>
+  </section>
+
+  <p id="status" role="status" aria-live="polite">
+    {fr ? 'Chargement du corpus…' : 'Loading corpus…'}
+  </p>
+
+  <section class="analysis">
+    <h2>{fr ? 'Cooccurrences de termes' : 'Term co-occurrence'}</h2>
+    <p class="hint">
+      {fr
+        ? 'Intersection documentaire et indice de Jaccard, sans inférence causale.'
+        : 'Document overlap and Jaccard index; no causal inference.'}
+    </p>
+    <div id="correlations"></div>
+  </section>
+
+  <section class="results">
+    <h2>{fr ? 'Articles correspondants' : 'Matching articles'}</h2>
+    <div id="matches"></div>
+  </section>
+</main>
+
+<script>
+  const root = document.querySelector('[data-bb-search]');
+  if (root) {
+    const fr = root.getAttribute('data-lang') === 'fr';
+    const input = root.querySelector('#terms');
+    const status = root.querySelector('#status');
+    const matches = root.querySelector('#matches');
+    const correlations = root.querySelector('#correlations');
+    let documents = [];
+
+    const normalized = value => String(value || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLocaleLowerCase();
+
+    const countOccurrences = (haystack, term) => {
+      if (!term) return 0;
+      let count = 0;
+      let index = 0;
+      while ((index = haystack.indexOf(term, index)) !== -1) {
+        count++;
+        index += term.length;
+      }
+      return count;
+    };
+
+    const termsFromInput = () => [...new Set(
+      input.value.split(/[;\n]+/)
+        .map(x => normalized(x.trim().replace(/^["']|["']$/g, '')))
+        .filter(Boolean)
+    )].slice(0, 12);
+
+    function articleText(doc) {
+      return normalized([doc.title, doc.excerpt, ...doc.paragraphs].join(' '));
+    }
+
+    function searchableUnits(doc, scope) {
+      if (scope === 'article') return [articleText(doc)];
+      return [
+        normalized(doc.title),
+        normalized(doc.excerpt),
+        ...doc.paragraphs.map(normalized)
+      ];
+    }
+
+    function test(doc, terms, operator, scope) {
+      const units = searchableUnits(doc, scope);
+      if (scope === 'paragraph') {
+        return units.some(text => operator === 'AND'
+          ? terms.every(term => text.includes(term))
+          : terms.some(term => text.includes(term)));
+      }
+      const text = units[0];
+      return operator === 'AND'
+        ? terms.every(term => text.includes(term))
+        : terms.some(term => text.includes(term));
+    }
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function render() {
+      const terms = termsFromInput();
+      const operator = root.querySelector('[name="operator"]:checked').value;
+      const scope = root.querySelector('[name="scope"]:checked').value;
+
+      matches.replaceChildren();
+      correlations.replaceChildren();
+
+      if (!terms.length) {
+        status.textContent = fr
+          ? `${documents.length} articles indexés. Saisissez des termes.`
+          : `${documents.length} indexed articles. Enter terms.`;
+        return;
+      }
+
+      const found = documents.filter(doc =>
+        test(doc, terms, operator, scope)
+      ).sort((a, b) => {
+        const score = doc => terms.reduce((sum, term) =>
+          sum + countOccurrences(articleText(doc), term), 0);
+        return score(b) - score(a);
+      });
+
+      status.textContent = fr
+        ? `${found.length} article(s) correspondant(s) sur ${documents.length}`
+        : `${found.length} matching article(s) out of ${documents.length}`;
+
+      for (const doc of found.slice(0, 100)) {
+        const card = element('article', undefined, 'result-card');
+        const heading = element('h3');
+        const link = element('a', doc.title);
+        link.href = fr ? doc.urlFr : doc.url;
+        heading.append(link);
+        card.append(heading);
+
+        const metadata = element('small',
+          doc.full
+            ? (fr ? 'Texte intégral' : 'Full text')
+            : (fr ? 'Titre et résumé seulement' : 'Title and excerpt only')
+        );
+        card.append(metadata);
+
+        const matching = doc.paragraphs.find(p =>
+          terms.some(t => normalized(p).includes(t))
+        );
+
+        const preview = matching || doc.excerpt || '';
+        if (preview) {
+          const snippet = element('p',
+            preview.length > 420 ? preview.slice(0, 420) + '…' : preview
+          );
+          card.append(snippet);
+        }
+
+        matches.append(card);
+      }
+
+      if (found.length > 100) {
+        matches.append(element('p',
+          fr ? 'Affichage limité aux 100 premiers résultats.'
+             : 'Showing the first 100 results.'));
+      }
+
+      if (terms.length < 2) {
+        correlations.append(element('p',
+          fr ? 'Indiquez au moins deux termes.'
+             : 'Enter at least two terms.'));
+        return;
+      }
+
+      for (let i = 0; i < terms.length; i++) {
+        for (let j = i + 1; j < terms.length; j++) {
+          const a = terms[i], b = terms[j];
+
+          const containsA = doc => articleText(doc).includes(a);
+          const containsB = doc => articleText(doc).includes(b);
+          const nA = documents.filter(containsA).length;
+          const nB = documents.filter(containsB).length;
+          const bothDocs = documents.filter(doc =>
+            containsA(doc) && containsB(doc)
+          );
+          const union = nA + nB - bothDocs.length;
+          const jaccard = union ? bothDocs.length / union : 0;
+
+          const sameParagraph = documents.filter(doc =>
+            searchableUnits(doc, 'paragraph')
+              .some(p => p.includes(a) && p.includes(b))
+          ).length;
+
+          const line = element('p', undefined, 'pair');
+          const name = element('strong', `${a} + ${b}`);
+          line.append(name);
+
+          line.append(document.createTextNode(
+            ` — ${bothDocs.length} ` +
+            (fr ? 'articles communs' : 'shared articles') +
+            ` / ${sameParagraph} ` +
+            (fr ? 'mêmes paragraphes' : 'same paragraphs') +
+            ` · Jaccard ${jaccard.toFixed(3)}` +
+            ` · n₁=${nA}, n₂=${nB}`
+          ));
+
+          correlations.append(line);
+        }
+      }
+    }
+
+    const params = new URLSearchParams(location.search);
+    if (params.has('q')) input.value = params.get('q');
+
+    root.addEventListener('input', render);
+    root.addEventListener('change', render);
+
+    fetch('/search-corpus.json')
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then(data => {
+        documents = data;
+        render();
+      })
+      .catch(error => {
+        status.textContent = (fr ? 'Erreur de chargement : ' : 'Load error: ')
+          + error.message;
+      });
+  }
+</script>
+
+<style>
+  :global(body) {
+    margin: 0;
+    background: #f7f8fb;
+    color: #202b3c;
+    font: 16px/1.6 system-ui, -apple-system, sans-serif;
+  }
+  .bb-search { max-width: 1050px; margin: auto; padding: 2rem 1.25rem 5rem; }
+  nav { font-size: .92rem; margin-bottom: 2.5rem; }
+  nav a { color: #17639e; }
+  .langs { float: right; }
+  h1 { font-size: clamp(2rem,4vw,3rem); margin-bottom: .3rem; }
+  .intro { color: #59677a; margin-bottom: 2rem; }
+  .search-panel, .analysis, .results {
+    background: #fff;
+    border: 1px solid #e0e5ed;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.2rem 0;
+  }
+  textarea {
+    display: block; width: 100%; box-sizing: border-box;
+    margin-top: .5rem; padding: .8rem;
+    border: 1px solid #b8c2d0; border-radius: 8px;
+    font: inherit; resize: vertical;
+  }
+  .options { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+  fieldset { border: 1px solid #e0e5ed; border-radius: 8px; flex: 1; }
+  fieldset label { display: inline-block; margin: .2rem .8rem .2rem 0; }
+  .hint, small { color: #657187; font-size: .85rem; }
+  #status { font-weight: 600; }
+  .result-card { padding: 1rem 0; border-bottom: 1px solid #e5e9ef; }
+  .result-card h3 { margin: 0; font-size: 1.1rem; }
+  .result-card a { color: #155e9a; }
+  .result-card p { margin: .5rem 0 0; }
+  .pair { border-bottom: 1px solid #edf0f4; padding-bottom: .7rem; }
+</style>

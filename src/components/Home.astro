@@ -1,5 +1,8 @@
 ---
 import '../styles/site.css';
+import '../styles/beyondbabel-content.css';
+import ScientificIdentity from './ScientificIdentity.astro';
+import '../styles/scientific-identity.css';
 import '../styles/beyondbabel-light.css';
 
 const { lang = 'en' } = Astro.props;
@@ -198,6 +201,7 @@ const canonical = 'https://beyondbabel.net' + path;
             Dr Nicolas Figay
             <span>Research · Engineering · Exploration</span>
           </p>
+<ScientificIdentity lang={lang} />
         </div>
 
         <div class="graph-panel">
@@ -275,7 +279,7 @@ const canonical = 'https://beyondbabel.net' + path;
             </article>
           ))}
         </div>
-      
+
       </div>
     </section>
 
@@ -299,7 +303,7 @@ const canonical = 'https://beyondbabel.net' + path;
           <h3>{t.ecosystems}</h3>
           <p>{t.ecosystemsText}</p>
         </div>
-      
+
       </div>
     </section>
 
@@ -389,7 +393,7 @@ const canonical = 'https://beyondbabel.net' + path;
 <a href="#top" class="back-to-top" data-back-to-top
       aria-label={fr ? "Revenir en haut" : "Back to top"}>↑</a>
    <script is:inline src="/scripts/site-ui.js"></script>
-   
+
 
 <script is:inline src="/scripts/scroll-stage.js"></script>
 </body>

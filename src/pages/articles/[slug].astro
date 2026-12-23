@@ -1,0 +1,19 @@
+---
+import richArticles from '../../data/rich-articles.json';
+import articles from '../../data/linkedin-articles.json';
+import bodies from '../../data/article-bodies.json';
+import { nativeArticles } from '../../lib/native-articles.mjs';
+import ArticleReader from '../../components/ArticleReader.astro';
+import { articleSlug } from '../../lib/article-urls.mjs';
+
+export function getStaticPaths() {
+  return articles.map(article => ({
+    params: { slug: articleSlug(article) },
+    props: { article }
+  }));
+}
+
+const { article } = Astro.props;
+const body = richArticles[articleSlug(article)] || nativeArticles[articleSlug(article)] || bodies[articleSlug(article)] || null;
+---
+<ArticleReader article={article} body={body} lang="en" />

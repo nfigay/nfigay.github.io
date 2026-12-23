@@ -1,0 +1,25 @@
+/* v0.6 content — light theme */
+.bb-extended-about{background:#fff;color:#23384d;padding:55px 0 70px;border-top:1px solid #dce5ed}
+.bb-about-profile{display:flex;align-items:center;gap:26px;margin-bottom:24px}
+.bb-about-profile img{width:144px;height:144px;object-fit:cover;border-radius:50%;border:4px solid #d7edeb;flex:none}
+.bb-about-profile h2{font-size:clamp(28px,4vw,40px);margin:8px 0;color:#213b4f}
+.bb-about-claim{color:#187d85;font-weight:650;font-size:17px}
+.bb-about-text{max-width:930px;columns:1;line-height:1.85;color:#40586b;font-size:16px}
+.bb-about-text p{margin:0 0 1.15em}
+.bb-disclaimer{font-size:12px;color:#718391;margin-top:30px}
+.bb-source-catalogue{background:#f6f8fb}
+.bb-search-label{display:grid;gap:8px;max-width:440px;font-weight:600;color:#375669;font-size:14px}
+.bb-search-label input{padding:13px;border:1px solid #bdcfd5;border-radius:9px;font:inherit;background:#fff;color:#23384d}
+.bb-catalogue-count{font-size:13px;color:#607588}
+.bb-catalogue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bb-source-item{background:#fff;border:1px solid #d7e1ea;border-radius:12px;padding:22px;min-width:0}
+.bb-source-item[hidden]{display:none}
+.bb-source-item h3{margin:12px 0;color:#284358;line-height:1.3;font-size:18px}
+.bb-source-item p{line-height:1.6;color:#546a7a;font-size:14px}
+.bb-source-meta{font-size:12px;color:#147d84;font-weight:650}
+.bb-load-more{margin-top:22px;border:1px solid #147d84;background:#fff;border-radius:8px;color:#147d84;padding:11px 20px;cursor:pointer}
+.bb-load-more[hidden]{display:none}
+.bb-home-portrait{display:flex;align-items:center;gap:13px;margin:20px 0;max-width:470px;padding:12px 16px;background:#fff;border:1px solid #dce5ed;border-radius:13px;text-decoration:none;color:#243b50}
+.bb-home-portrait img{width:64px;height:64px;object-fit:cover;border-radius:50%}
+.bb-home-portrait span{display:block;color:#567082;font-size:12px;margin-top:4px}
+@media(max-width:700px){.bb-catalogue-grid{grid-template-columns:1fr}.bb-about-profile{align-items:flex-start;gap:14px}.bb-about-profile img{width:88px;height:88px}.bb-extended-about{padding:35px 0}}

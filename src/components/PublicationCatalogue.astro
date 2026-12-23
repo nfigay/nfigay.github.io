@@ -1,0 +1,165 @@
+---
+import { productions } from '../data/productions.mjs';
+
+const { lang = 'en' } = Astro.props;
+const fr = lang === 'fr';
+
+const entries = [...productions].sort(
+  (a, b) => Number(b.year || 0) - Number(a.year || 0)
+);
+
+const types = [...new Set(entries.map(p => p.type))]
+  .sort();
+
+const years = [...new Set(entries.map(p => p.year))]
+  .sort((a, b) => b - a);
+
+const words = fr ? {
+  title: 'Catalogue bibliographique',
+  description: 'Références scientifiques et ressources associées.',
+  type: 'Type de production',
+  year: 'Année',
+  all: 'Tous',
+  empty: 'Aucune référence intégrée pour le moment. Le catalogue sera alimenté à partir de publications vérifiées.',
+  none: 'Aucune référence ne correspond aux filtres.',
+  result: 'référence(s)',
+  publication: 'Accéder à la publication'
+} : {
+  title: 'Bibliographic catalogue',
+  description: 'Scientific references and associated resources.',
+  type: 'Production type',
+  year: 'Year',
+  all: 'All',
+  empty: 'No references have been imported yet. The catalogue will be populated from verified publications.',
+  none: 'No references match the selected filters.',
+  result: 'reference(s)',
+  publication: 'Open publication'
+};
+---
+
+<section class="bibliography section light" id="bibliography">
+  <div class="container">
+    <p class="section-number">BIBLIOGRAPHY / KNOWLEDGE</p>
+    <h2>{words.title}</h2>
+    <p class="section-intro">{words.description}</p>
+
+    {entries.length === 0 ? (
+      <div class="catalogue-empty">
+        <p>{words.empty}</p>
+      </div>
+    ) : (
+      <div class="catalogue-root">
+        <div class="catalogue-filters">
+          <label>
+            {words.type}
+            <select data-filter-type>
+              <option value="">{words.all}</option>
+              {types.map(type =>
+                <option value={type}>{type}</option>
+              )}
+            </select>
+          </label>
+
+          <label>
+            {words.year}
+            <select data-filter-year>
+              <option value="">{words.all}</option>
+              {years.map(year =>
+                <option value={String(year)}>{year}</option>
+              )}
+            </select>
+          </label>
+
+          <span class="catalogue-count" aria-live="polite">
+            {entries.length} {words.result}
+          </span>
+        </div>
+
+        <div class="catalogue-list">
+          {entries.map(item => (
+            <article class="catalogue-item"
+                     data-entry
+                     data-type={item.type}
+                     data-year={String(item.year)}>
+              <div class="catalogue-meta">
+                <span>{item.year}</span>
+                <span>{item.type}</span>
+              </div>
+
+              <h3>{item.title}</h3>
+              <p>{item.authors}</p>
+
+              {item.venue && <p>{item.venue}</p>}
+              {item.abstract &&
+                <p class="catalogue-abstract">{item.abstract}</p>}
+
+              {item.topics?.length > 0 && (
+                <div class="identity-tags">
+                  {item.topics.map(topic => <span>{topic}</span>)}
+                </div>
+              )}
+
+              <div class="catalogue-links">
+                {item.doi && (
+                  <a href={'https://doi.org/' + item.doi}
+                     target="_blank" rel="noopener noreferrer">
+                    DOI ↗
+                  </a>
+                )}
+
+                {item.url && (
+                  <a href={item.url} target="_blank"
+                     rel="noopener noreferrer">
+                    {words.publication} ↗
+                  </a>
+                )}
+
+                {item.resources?.map(resource => (
+                  <a href={resource.url} target="_blank"
+                     rel="noopener noreferrer">
+                    {resource.label} ↗
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p class="catalogue-empty" data-no-results hidden>
+          {words.none}
+        </p>
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.catalogue-root').forEach(root => {
+    const type = root.querySelector('[data-filter-type]');
+    const year = root.querySelector('[data-filter-year]');
+    const count = root.querySelector('.catalogue-count');
+    const empty = root.querySelector('[data-no-results]');
+    const entries = [...root.querySelectorAll('[data-entry]')];
+    const label = count?.textContent?.replace(/^\s*\d+/, '').trim() || '';
+
+    function update() {
+      let visible = 0;
+
+      for (const entry of entries) {
+        const matchType = !type.value ||
+          entry.dataset.type === type.value;
+        const matchYear = !year.value ||
+          entry.dataset.year === year.value;
+
+        entry.hidden = !(matchType && matchYear);
+        if (!entry.hidden) visible++;
+      }
+
+      count.textContent = `${visible} ${label}`;
+      empty.hidden = visible !== 0;
+    }
+
+    type.addEventListener('change', update);
+    year.addEventListener('change', update);
+  });
+</script>
