@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -78,5 +79,5 @@ const cloudflareAnalytics = {
 export default defineConfig({
   site: 'https://beyondbabel.net',
   output: 'static',
-  integrations: [cloudflareAnalytics]
+  integrations: [sitemap(), cloudflareAnalytics]
 });
