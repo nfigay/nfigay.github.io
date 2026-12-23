@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import { applications } from '../data/online-applications.mjs';
 import '../styles/beyondbabel-content.css';
 import SourceCatalogues from './SourceCatalogues.astro';
 import ExtendedAbout from './ExtendedAbout.astro';
@@ -101,12 +102,8 @@ const data = content[section][lang];
 const home = fr ? '/fr/' : '/';
 const other = fr ? '/' + section + '/' : '/fr/' + section + '/';
 const canonical = 'https://beyondbabel.net' + prefix + '/' + section + '/';
-const repos = section === 'explorations'
-  ? [
-      ['ArchiCG', 'https://github.com/nfigay/ArchiCG'],
-      ['BPMN Editor', 'https://github.com/nfigay/bpmn-editor'],
-      ['StandardisationRadarChart', 'https://github.com/nfigay/StandardisationRadarChart']
-    ]
+const apps = section === 'explorations'
+  ? applications
   : [];
 ---
 <!doctype html>
@@ -190,21 +187,27 @@ const repos = section === 'explorations'
   {section === 'explorations' && (
     <section class="section dark">
       <div class="container">
-        <h2>{fr ? 'Projets et code source' : 'Projects & source code'}</h2>
+        <h2>{fr ? 'Applications et formations' : 'Applications & training'}</h2>
         <p class="section-intro">
           {fr
-            ? 'Accès aux dépôts publics. Les adresses des applications exécutables seront ajoutées après validation.'
-            : 'Public repositories. Verified executable application URLs will be added progressively.'}
+            ? 'Accès aux applications et aux formations, avec leurs dépôts de code source.'
+            : 'Access applications and training resources, with their source repositories.'}
         </p>
         <div class="project-grid">
-          {repos.map((repo) => (
-            <article class="project-card">
-              <h3>{repo[0]}</h3>
-              <a href={repo[1]} target="_blank" rel="noopener noreferrer">
-                {fr ? 'Consulter le dépôt' : 'View repository'} ↗
-              </a>
-            </article>
-          ))}
+          {apps.map((app) => (
+             <article class="project-card">
+               <h3>{app.name}</h3>
+               <p>{fr ? app.fr : app.en}</p>
+               <a href={app.url} target="_blank"
+                  rel="noopener noreferrer">
+                 {fr ? 'Ouvrir la ressource' : 'Open resource'} ↗
+               </a>
+               <a href={app.source} target="_blank"
+                  rel="noopener noreferrer">
+                 {fr ? 'Code source' : 'Source code'} ↗
+               </a>
+             </article>
+           ))}
         </div>
       </div>
     </section>

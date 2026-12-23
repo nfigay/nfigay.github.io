@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import { applications } from '../data/online-applications.mjs';
 import '../styles/beyondbabel-content.css';
 import ScientificIdentity from './ScientificIdentity.astro';
 import '../styles/scientific-identity.css';
@@ -102,26 +103,10 @@ const t = fr ? {
   footer: 'Research, engineering & digital explorations'
 };
 
-const projects = [
-  {
-    name: 'ArchiCG',
-    desc: fr ? 'Architecture et exploration graphique des modèles.'
-             : 'Architecture and graphical model exploration.',
-    url: 'https://github.com/nfigay/ArchiCG'
-  },
-  {
-    name: 'BPMN / Process Modeling',
-    desc: fr ? 'Édition et exploration des modèles de processus.'
-             : 'Process model editing and exploration.',
-    url: 'https://github.com/nfigay/bpmn-editor'
-  },
-  {
-    name: 'Strategic Radar Chart',
-    desc: fr ? 'Visualisation multicritère et analyse stratégique.'
-             : 'Multi-criteria visualization and strategic analysis.',
-    url: 'https://github.com/nfigay/StandardisationRadarChart'
-  }
-];
+const projects = applications.map(app => ({
+  ...app,
+  desc: fr ? app.fr : app.en
+}));
 
 const path = fr ? '/fr/' : '/';
 const otherPath = fr ? '/' : '/fr/';
@@ -342,10 +327,12 @@ const canonical = 'https://beyondbabel.net' + path;
               <span class="project-symbol">◇</span>
               <h3>{p.name}</h3>
               <p>{p.desc}</p>
-              <a href={p.url} target="_blank"
-                 rel="noopener noreferrer">
-                {t.source} ↗
-              </a>
+              <a href={p.url} target="_blank" rel="noopener noreferrer">
+                 {fr ? 'Ouvrir la ressource' : 'Open resource'} ↗
+               </a>
+               <a href={p.source} target="_blank" rel="noopener noreferrer">
+                 {fr ? 'Code source' : 'Source code'} ↗
+               </a>
             </article>
           ))}
         </div>
