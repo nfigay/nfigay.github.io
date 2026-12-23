@@ -1,0 +1,217 @@
+---
+import '../styles/site.css';
+import '../styles/beyondbabel-light.css';
+
+const { lang = 'en', section = 'about' } = Astro.props;
+const fr = lang === 'fr';
+const prefix = fr ? '/fr' : '';
+
+const content = {
+  about: {
+    en: {
+      title: 'About Nicolas Figay',
+      intro: 'Researcher and interoperability expert working across engineering, knowledge representations and digital collaboration.',
+      cards: [
+        ['Research & intellectual work',
+         'Continuous operational interoperability, semantic cartography, knowledge representations, AI and Inhabiting Babel.'],
+        ['Engineering expertise',
+         'PLM, MBSE, Enterprise Architecture, standards-based interoperability and Model Management.'],
+        ['Digital Business Ecosystems',
+         'Collaboration within industrial ecosystems, including Airbus domains, scientific societies, standardization communities and thematic groups.'],
+        ['Scientific production',
+         'Research articles, technical contributions, essays, presentations, models and interactive demonstrators.']
+      ]
+    },
+    fr: {
+      title: 'À propos de Nicolas Figay',
+      intro: "Chercheur et expert en interopérabilité, à l'intersection de l'ingénierie, des représentations des connaissances et de la collaboration numérique.",
+      cards: [
+        ['Recherche et réflexion',
+         'Interopérabilité opérationnelle continue, cartographie sémantique, représentations, IA et Habiter Babel.'],
+        ['Expertise en ingénierie',
+         'PLM, MBSE, architecture d’entreprise, interopérabilité fondée sur les normes et Model Management.'],
+        ['Écosystèmes numériques',
+         'Collaboration dans les écosystèmes industriels, notamment les domaines Airbus, les sociétés savantes, les communautés de normalisation et les groupes thématiques.'],
+        ['Production scientifique',
+         'Articles, contributions techniques, essais, présentations, modèles et démonstrateurs interactifs.']
+      ]
+    }
+  },
+  publications: {
+    en: {
+      title: 'Publications & scientific production',
+      intro: 'A growing catalogue of research papers, essays, technical notes, presentations and reusable scientific resources.',
+      cards: [
+        ['Scientific publications', 'Articles, conference papers, proceedings, references and DOIs. Catalogue under preparation.'],
+        ['Essays & reflections', 'Long-form arguments and intellectual explorations, including Inhabiting Babel.'],
+        ['Interactive research narratives', 'Executable presentations, semantic visualizations and demonstrations supporting scientific explanations.'],
+        ['Models & resources', 'Public models, datasets, reproducible experiments and links to source repositories.']
+      ]
+    },
+    fr: {
+      title: 'Publications et production scientifique',
+      intro: 'Un catalogue évolutif d’articles de recherche, essais, notes techniques, présentations et ressources scientifiques réutilisables.',
+      cards: [
+        ['Publications scientifiques', 'Articles, actes de conférences, références et DOI. Catalogue en préparation.'],
+        ['Essais et réflexions', 'Développements argumentés et explorations intellectuelles, notamment Habiter Babel.'],
+        ['Présentations scientifiques interactives', 'Présentations exécutables, visualisations sémantiques et démonstrations au service de l’explication.'],
+        ['Modèles et ressources', 'Modèles publics, jeux de données, expériences reproductibles et liens vers les dépôts sources.']
+      ]
+    }
+  },
+  explorations: {
+    en: {
+      title: 'Interactive explorations',
+      intro: 'Research becomes navigable and executable through composite semantic graphs, models, visualizations and experimental applications.',
+      cards: [
+        ['Semantic Cartography & Composite Graphs',
+         'Exploration of interconnected, heterogeneous and context-dependent representations.'],
+        ['ArchiCG',
+         'Interactive architecture and graph-based model exploration.'],
+        ['BPMNSM & Process Modeling',
+         'Exploration of processes, semantics and model-based representations.'],
+        ['Strategic Standard Radar Chart',
+         'Interactive multicriteria visualization for standards and strategic analysis.']
+      ]
+    },
+    fr: {
+      title: 'Explorations interactives',
+      intro: 'Explorer et expérimenter les travaux à travers des graphes sémantiques composites, des modèles, des visualisations et des applications.',
+      cards: [
+        ['Cartographie sémantique et graphes composites',
+         'Exploration de représentations hétérogènes, contextualisées et interconnectées.'],
+        ['ArchiCG',
+         'Exploration interactive des architectures et des modèles fondés sur des graphes.'],
+        ['BPMNSM et modélisation des processus',
+         'Exploration des processus, de la sémantique et des représentations.'],
+        ['Strategic Standard Radar Chart',
+         'Visualisation multicritère interactive pour les normes et l’analyse stratégique.']
+      ]
+    }
+  }
+};
+
+const data = content[section][lang];
+const home = fr ? '/fr/' : '/';
+const other = fr ? '/' + section + '/' : '/fr/' + section + '/';
+const canonical = 'https://beyondbabel.net' + prefix + '/' + section + '/';
+const repos = section === 'explorations'
+  ? [
+      ['ArchiCG', 'https://github.com/nfigay/ArchiCG'],
+      ['BPMN Editor', 'https://github.com/nfigay/bpmn-editor'],
+      ['StandardisationRadarChart', 'https://github.com/nfigay/StandardisationRadarChart']
+    ]
+  : [];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101c2d" />
+  <meta name="description" content={data.intro} />
+  <title>{data.title} — Beyond Babel</title>
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="en"
+        href={'https://beyondbabel.net/' + section + '/'} />
+  <link rel="alternate" hreflang="fr"
+        href={'https://beyondbabel.net/fr/' + section + '/'} />
+</head>
+<body id="top">
+<header class="site-header">
+  <div class="container header-content">
+    <a class="brand" href={home}>
+      <span class="brand-icon">✳</span> Beyond Babel
+    </a>
+    <nav class="navigation" aria-label="Main navigation">
+      <a href={home}>{fr ? 'Accueil' : 'Home'}</a>
+      <a href={prefix + '/about/'}>{fr ? 'À propos' : 'About'}</a>
+      <a href={prefix + '/publications/'}>Publications</a>
+      <a href={prefix + '/explorations/'}>Explorations</a>
+    </nav>
+    <a class="lang-switch" href={other}>{fr ? 'EN' : 'FR'}</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero detail-hero">
+    <div class="container">
+      <p class="eyebrow">BEYOND BABEL · NICOLAS FIGAY</p>
+      <h1>{data.title}</h1>
+      <p class="hero-intro">{data.intro}</p>
+      <a class="button outlined" href={home}>
+        ← {fr ? 'Retour à l’accueil' : 'Back to home'}
+      </a>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="container detail-grid">
+      {data.cards.map((card, i) => (
+        <details class="detail-card">
+          <summary>
+            <span class="card-number">0{i+1}</span>
+            <strong>{card[0]}</strong>
+            <span aria-hidden="true">⌄</span>
+          </summary>
+          <div class="detail-card-content">
+            <p>{card[1]}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  {section === 'about' && (
+    <section class="section dark">
+      <div class="container">
+        <h2>{fr ? 'Bibliographie et contributions' : 'Bibliography & contributions'}</h2>
+        <p class="section-intro">
+          {fr
+            ? 'La bibliographie et la production scientifique seront progressivement organisées par thèmes, types et années.'
+            : 'The bibliography and scientific production will be progressively organized by topic, type and year.'}
+        </p>
+        <a class="button outlined" href={prefix + '/publications/'}>
+          {fr ? 'Explorer les publications' : 'Explore publications'} ↗
+        </a>
+      </div>
+    </section>
+  )}
+
+  {section === 'explorations' && (
+    <section class="section dark">
+      <div class="container">
+        <h2>{fr ? 'Projets et code source' : 'Projects & source code'}</h2>
+        <p class="section-intro">
+          {fr
+            ? 'Accès aux dépôts publics. Les adresses des applications exécutables seront ajoutées après validation.'
+            : 'Public repositories. Verified executable application URLs will be added progressively.'}
+        </p>
+        <div class="project-grid">
+          {repos.map((repo) => (
+            <article class="project-card">
+              <h3>{repo[0]}</h3>
+              <a href={repo[1]} target="_blank" rel="noopener noreferrer">
+                {fr ? 'Consulter le dépôt' : 'View repository'} ↗
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>Beyond Babel · Dr Nicolas Figay</span>
+    <a href={home}>{fr ? 'Accueil' : 'Home'}</a>
+  </div>
+</footer>
+
+<a href="#top" class="back-to-top" data-back-to-top
+   aria-label={fr ? 'Revenir en haut' : 'Back to top'}>↑</a>
+<script is:inline src="/scripts/site-ui.js"></script>
+
+</body>
+</html>

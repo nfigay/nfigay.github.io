@@ -1,0 +1,396 @@
+---
+import '../styles/site.css';
+import '../styles/beyondbabel-light.css';
+
+const { lang = 'en' } = Astro.props;
+const fr = lang === 'fr';
+
+const t = fr ? {
+  nav: ['Recherche', 'Expertise', 'Publications', 'Laboratoire', 'À propos'],
+  eyebrow: 'RECHERCHE · INGÉNIERIE · EXPLORATIONS',
+  tagline: 'Relier les connaissances, les modèles, les systèmes et les communautés.',
+  intro: "Un espace indépendant consacré à mes travaux scientifiques, à l'interopérabilité, à la collaboration numérique et aux explorations interactives.",
+  action1: 'Explorer les travaux',
+  action2: 'Découvrir les démonstrateurs',
+  research: 'Recherche et idées',
+  researchText: "Explorer la collaboration numérique, le sens et les représentations à travers des perspectives scientifiques complémentaires.",
+  topics: [
+    ['Collaboration numérique',
+     "Interopérabilité opérationnelle continue et collaboration entre systèmes, acteurs et organisations."],
+    ['Cartographie sémantique',
+     'Relations entre connaissances, modèles, langages et interprétations.'],
+    ['Connaissances et IA',
+     'Compréhension humaine, représentation des connaissances et intelligence artificielle.'],
+    ['Habiter Babel',
+     'Pluralité des langages, des visions et des modes de connaissance.']
+  ],
+  expertise: 'Ingénierie et interopérabilité',
+  expertiseText: "Expertise en interopérabilité fondée sur les normes, les modèles et leur gestion, appliquée aux environnements d'ingénierie complexes.",
+  expertises: [
+    ['PLM', 'Gestion du cycle de vie des produits et continuité numérique.'],
+    ['MBSE', 'Ingénierie des systèmes fondée sur les modèles.'],
+    ['Enterprise Architecture', "Architecture d'entreprise et cohérence des représentations."],
+    ['Model Management', 'Gestion, fédération, évolution et exploitation des modèles.']
+  ],
+  ecosystems: 'Écosystèmes et communautés',
+  ecosystemsText: "Ces activités s'inscrivent dans des écosystèmes numériques d'affaires, notamment dans les domaines industriels d'Airbus, ainsi que dans des communautés scientifiques, de normalisation et des groupes réunis autour de problématiques partagées.",
+  standards: 'Normes, communautés et collaboration',
+  publications: 'Publications et réflexions',
+  publicationsText: "Articles scientifiques, essais, contributions techniques et présentations dynamiques. Un patrimoine de connaissances appelé à évoluer.",
+  archive: 'Le catalogue documentaire sera progressivement alimenté par les publications existantes.',
+  slides: 'Présentations interactives',
+  slidesText: 'Parcours Reveal.js intégrant des modèles et des démonstrateurs exécutables dans le navigateur.',
+  lab: 'Laboratoire interactif',
+  labText: 'Des outils pour expérimenter directement avec les modèles, les connaissances, les processus et les représentations.',
+  source: 'Voir le dépôt',
+  about: 'À propos',
+  aboutText: "Beyond Babel est mon espace personnel de publication, de recherche et d'exploration. Il réunit mes contributions scientifiques, mon expertise d'ingénierie et mes expérimentations numériques.",
+  disclaimer: "Les contenus sont publiés à titre personnel. Ils ne représentent pas les positions officielles d'Airbus ni celles des organisations avec lesquelles je collabore. Aucun contenu confidentiel n'est publié.",
+  graphHelp: 'Sélectionnez un concept pour explorer les relations.',
+  graphRelated: 'Relations directes',
+  contact: 'Collaboration',
+  contactText: 'Explorer des problématiques partagées autour de l’interopérabilité, des normes, des modèles et des écosystèmes numériques.',
+  footer: 'Recherche, ingénierie et explorations numériques'
+} : {
+  nav: ['Research', 'Expertise', 'Publications', 'Lab', 'About'],
+  eyebrow: 'RESEARCH · ENGINEERING · EXPLORATIONS',
+  tagline: 'Connecting knowledge, models, systems and communities.',
+  intro: 'An independent space for scientific research, interoperability engineering, digital collaboration and interactive explorations.',
+  action1: 'Explore the research',
+  action2: 'Interactive demonstrators',
+  research: 'Research & ideas',
+  researchText: 'Exploring digital collaboration, meaning and representation through complementary scientific perspectives.',
+  topics: [
+    ['Digital Collaboration',
+     'Continuous operational interoperability across systems, actors and organizations.'],
+    ['Semantic Cartography',
+     'Relationships between knowledge, models, languages and interpretations.'],
+    ['Knowledge & AI',
+     'Human understanding, knowledge representations and artificial intelligence.'],
+    ['Inhabiting Babel',
+     'The plurality of languages, worldviews and ways of knowing.']
+  ],
+  expertise: 'Engineering & interoperability',
+  expertiseText: 'Standards-based interoperability expertise spanning models, model management and complex engineering environments.',
+  expertises: [
+    ['PLM', 'Product lifecycle management and digital continuity.'],
+    ['MBSE', 'Model-based systems engineering.'],
+    ['Enterprise Architecture', 'Enterprise architectures and coherent representations.'],
+    ['Model Management', 'Model federation, evolution, management and exploitation.']
+  ],
+  ecosystems: 'Ecosystems & communities',
+  ecosystemsText: 'These activities take place within digital business ecosystems, including Airbus industrial domains, and through scientific communities, standardization initiatives and groups working on shared engineering challenges.',
+  standards: 'Standards, communities & collaboration',
+  publications: 'Publications & reflections',
+  publicationsText: 'Scientific papers, essays, technical contributions and interactive presentations. An evolving body of knowledge.',
+  archive: 'The catalogue will progressively bring together existing research and publications.',
+  slides: 'Interactive presentations',
+  slidesText: 'Reveal.js narratives embedding models and browser-executable demonstrators.',
+  lab: 'Interactive laboratory',
+  labText: 'Tools for experimenting directly with models, knowledge, processes and representations.',
+  source: 'View repository',
+  about: 'About',
+  aboutText: 'Beyond Babel is my personal space for publications, research and exploration, bringing together scientific contributions, engineering expertise and digital experiments.',
+  disclaimer: 'Content reflects personal contributions and does not represent official positions of Airbus or any collaborating organization. No confidential material is published.',
+  graphHelp: 'Select a concept to explore its relationships.',
+  graphRelated: 'Direct relationships',
+  contact: 'Collaboration',
+  contactText: 'Exploring shared challenges in interoperability, standards, models and digital ecosystems.',
+  footer: 'Research, engineering & digital explorations'
+};
+
+const projects = [
+  {
+    name: 'ArchiCG',
+    desc: fr ? 'Architecture et exploration graphique des modèles.'
+             : 'Architecture and graphical model exploration.',
+    url: 'https://github.com/nfigay/ArchiCG'
+  },
+  {
+    name: 'BPMN / Process Modeling',
+    desc: fr ? 'Édition et exploration des modèles de processus.'
+             : 'Process model editing and exploration.',
+    url: 'https://github.com/nfigay/bpmn-editor'
+  },
+  {
+    name: 'Strategic Radar Chart',
+    desc: fr ? 'Visualisation multicritère et analyse stratégique.'
+             : 'Multi-criteria visualization and strategic analysis.',
+    url: 'https://github.com/nfigay/StandardisationRadarChart'
+  }
+];
+
+const path = fr ? '/fr/' : '/';
+const otherPath = fr ? '/' : '/fr/';
+const canonical = 'https://beyondbabel.net' + path;
+---
+
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101c2d" />
+  <meta name="description" content={t.intro} />
+
+  <title>Beyond Babel — Dr Nicolas Figay</title>
+
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="en"
+        href="https://beyondbabel.net/" />
+  <link rel="alternate" hreflang="fr"
+        href="https://beyondbabel.net/fr/" />
+  <link rel="alternate" hreflang="x-default"
+        href="https://beyondbabel.net/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title"
+        content="Beyond Babel — Nicolas Figay" />
+  <meta property="og:description" content={t.intro} />
+  <meta property="og:url" content={canonical} />
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href={path}>
+        <span class="brand-icon" aria-hidden="true">✳</span>
+        Beyond Babel<span class="brand-dot">.net</span>
+      </a>
+
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#research">{t.nav[0]}</a>
+        <a href="#expertise">{t.nav[1]}</a>
+        <a href={fr ? "/fr/publications/" : "/publications/"}>{t.nav[2]}</a>
+        <a href={fr ? "/fr/explorations/" : "/explorations/"}>{t.nav[3]}</a>
+        <a href={fr ? "/fr/about/" : "/about/"}>{t.nav[4]}</a>
+      </nav>
+
+      <a class="lang-switch" href={otherPath}
+         hreflang={fr ? 'en' : 'fr'}
+         aria-label={fr ? 'English' : 'Français'}>
+        {fr ? 'EN' : 'FR'}
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">{t.eyebrow}</p>
+
+          <h1>Beyond <span>Babel</span></h1>
+          <h2>{t.tagline}</h2>
+
+          <p class="hero-intro">{t.intro}</p>
+
+          <div class="actions">
+            <a class="button primary" href="#research">
+              {t.action1} ↗
+            </a>
+            <a class="button outlined" href="#lab">
+              {t.action2}
+            </a>
+          </div>
+
+          <p class="author">
+            Dr Nicolas Figay
+            <span>Research · Engineering · Exploration</span>
+          </p>
+        </div>
+
+        <div class="graph-panel">
+          <div class="graph-heading">
+            <span class="live-dot"></span>
+            KNOWLEDGE NETWORK
+          </div>
+
+          <svg id="knowledge-network" viewBox="0 0 500 390"
+               role="group"
+               aria-label="Interactive semantic network">
+            <g class="graph-links">
+              <line data-a="models" data-b="meaning"
+                    x1="105" y1="96" x2="250" y2="188"/>
+              <line data-a="meaning" data-b="people"
+                    x1="250" y1="188" x2="399" y2="86"/>
+              <line data-a="meaning" data-b="ai"
+                    x1="250" y1="188" x2="409" y2="308"/>
+              <line data-a="meaning" data-b="systems"
+                    x1="250" y1="188" x2="111" y2="303"/>
+              <line data-a="models" data-b="systems"
+                    x1="105" y1="96" x2="111" y2="303"/>
+              <line data-a="people" data-b="ai"
+                    x1="399" y1="86" x2="409" y2="308"/>
+              <line data-a="systems" data-b="ai"
+                    x1="111" y1="303" x2="409" y2="308"/>
+              <line data-a="models" data-b="people"
+                    x1="105" y1="96" x2="399" y2="86"/>
+            </g>
+            {[
+              {id:'models',x:105,y:96,r:37,label:'Models'},
+              {id:'meaning',x:250,y:188,r:50,label:'Meaning'},
+              {id:'people',x:399,y:86,r:38,label:'People'},
+              {id:'systems',x:111,y:303,r:39,label:'Systems'},
+              {id:'ai',x:409,y:308,r:30,label:'AI'}
+            ].map((n) => (
+              <g class="graph-node"
+                 data-id={n.id}
+                 role="button"
+                 tabindex="0"
+                 aria-label={'Explore '+n.label}
+                 aria-pressed="false">
+                <circle class="node-halo"
+                        cx={n.x} cy={n.y} r={n.r+10}/>
+                <circle class="node-core"
+                        cx={n.x} cy={n.y} r={n.r}/>
+                <text x={n.x} y={n.y+5}
+                      text-anchor="middle">{n.label}</text>
+              </g>
+            ))}
+          </svg>
+
+          <p class="graph-help" id="graph-status"
+             data-help={t.graphHelp}
+             data-related={t.graphRelated}
+             aria-live="polite">
+            {t.graphHelp}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="research">
+      <div class="container">
+        <p class="section-number">01 / RESEARCH</p>
+        <h2>{t.research}</h2>
+        <p class="section-intro">{t.researchText}</p>
+
+        <div class="card-grid">
+          {t.topics.map((topic, index) => (
+            <article class="card">
+              <span class="card-number">0{index+1}</span>
+              <h3>{topic[0]}</h3>
+              <p>{topic[1]}</p>
+            </article>
+          ))}
+        </div>
+      
+      </div>
+    </section>
+
+    <section class="section dark" id="expertise">
+      <div class="container">
+        <p class="section-number">02 / ENGINEERING</p>
+        <h2>{t.expertise}</h2>
+        <p class="section-intro">{t.expertiseText}</p>
+
+        <div class="expertise-grid">
+          {t.expertises.map((item) => (
+            <article class="expertise-card">
+              <h3>{item[0]}</h3>
+              <p>{item[1]}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="ecosystem">
+          <span class="eyebrow">{t.standards}</span>
+          <h3>{t.ecosystems}</h3>
+          <p>{t.ecosystemsText}</p>
+        </div>
+      
+      </div>
+    </section>
+
+    <section class="section light" id="publications">
+      <div class="container">
+        <p class="section-number">03 / PUBLICATIONS</p>
+        <h2>{t.publications}</h2><a class="text-link" href={fr ? "/fr/publications/" : "/publications/"}>{fr ? "Consulter le catalogue" : "Explore the catalogue"} ↗</a>
+        <p class="section-intro">{t.publicationsText}</p>
+
+        <div class="publication-grid">
+          <article class="feature-card">
+            <span class="feature-icon">◈</span>
+            <h3>{t.publications}</h3>
+            <p>{t.archive}</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">▷</span>
+            <h3>{t.slides}</h3>
+            <p>{t.slidesText}</p>
+            <span class="tech-tag">Reveal.js · HTML · JavaScript</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="lab">
+      <div class="container">
+        <p class="section-number">04 / INTERACTIVE LAB</p>
+        <h2>{t.lab}</h2><a class="text-link" href={fr ? "/fr/explorations/" : "/explorations/"}>{fr ? "Toutes les explorations" : "All explorations"} ↗</a>
+        <p class="section-intro">{t.labText}</p>
+
+        <div class="project-grid">
+          {projects.map((p) => (
+            <article class="project-card">
+              <span class="project-symbol">◇</span>
+              <h3>{p.name}</h3>
+              <p>{p.desc}</p>
+              <a href={p.url} target="_blank"
+                 rel="noopener noreferrer">
+                {t.source} ↗
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="section-number">05 / ABOUT</p>
+          <h2>{t.about}</h2><a class="text-link" href={fr ? "/fr/about/" : "/about/"}>{fr ? "Parcours et production" : "Background & contributions"} ↗</a>
+          <h3 class="about-name">Dr Nicolas Figay</h3>
+          <p>{t.aboutText}</p>
+          <p>{t.contactText}</p>
+          <a class="text-link"
+             href="https://github.com/nfigay"
+             target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+        </div>
+
+        <aside class="about-aside">
+          <h3>{t.contact}</h3>
+          <p>{t.ecosystemsText}</p>
+          <p class="disclaimer">{t.disclaimer}</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Beyond Babel</strong>
+        <p>Dr Nicolas Figay · {t.footer}</p>
+      </div>
+      <a href="#top" id="back-to-top"
+         onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+        ↑ Top
+      </a>
+    </div>
+  </footer>
+
+  <script is:inline src="/scripts/network.js"></script>
+<a href="#top" class="back-to-top" data-back-to-top
+      aria-label={fr ? "Revenir en haut" : "Back to top"}>↑</a>
+   <script is:inline src="/scripts/site-ui.js"></script>
+   
+
+<script is:inline src="/scripts/scroll-stage.js"></script>
+</body>
+</html>
