@@ -150,6 +150,9 @@ const canonical = 'https://beyondbabel.net' + path;
         <a href="#research">{t.nav[0]}</a>
         <a href="#expertise">{t.nav[1]}</a>
         <a href={fr ? "/fr/publications/" : "/publications/"}>{t.nav[2]}</a>
+        <a href={fr ? "/fr/search/" : "/search/"}>
+          {fr ? 'Recherche avancée' : 'Advanced Search'}
+        </a>
         <a href={fr ? "/fr/explorations/" : "/explorations/"}>{t.nav[3]}</a>
         <a href={fr ? "/fr/about/" : "/about/"}>{t.nav[4]}</a>
       </nav>
