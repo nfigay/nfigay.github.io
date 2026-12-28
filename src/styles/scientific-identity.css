@@ -2,7 +2,7 @@
 
 .scientific-identity {
   background: #fff;
-  border: 1px solid #d5e4e9;
+  border: 1px solid #d9e3f0;
   border-radius: 16px;
   padding: 23px;
   color: #23384d;
@@ -23,8 +23,8 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #e2f4f1;
-  color: #117d87;
+  background: #eaf1fc;
+  color: #2457a7;
   font-size: 30px;
 }
 
@@ -36,7 +36,7 @@
 }
 
 .identity-role {
-  color: #117d87 !important;
+  color: #2457a7 !important;
   margin: 5px 0 0;
   font-size: 13px;
   font-weight: 700;
@@ -56,17 +56,17 @@
 }
 
 .identity-tags span {
-  border: 1px solid #cce0e4;
+  border: 1px solid #d9e3f0;
   border-radius: 20px;
   background: #f5fafb;
-  color: #2b5964;
+  color: #36516f;
   font-size: 12px;
   padding: 6px 11px;
 }
 
 .identity-link,
 .catalogue-links a {
-  color: #087c86;
+  color: #2457a7;
   font-weight: 700;
   font-size: 13px;
 }
@@ -83,7 +83,7 @@
 
 .catalogue-empty {
   background: #fff;
-  border: 1px solid #d5e4e9;
+  border: 1px solid #d9e3f0;
   padding: 25px;
   border-radius: 12px;
   color: #536978;
@@ -106,7 +106,7 @@
 
 .catalogue-filters select {
   padding: 10px 14px;
-  border: 1px solid #b5cdd3;
+  border: 1px solid #bccde5;
   background: white;
   color: #23384d;
   border-radius: 7px;
@@ -127,7 +127,7 @@
 .catalogue-item {
   background: #fff;
   padding: 24px;
-  border: 1px solid #d5e4e9;
+  border: 1px solid #d9e3f0;
   border-radius: 12px;
 }
 
@@ -139,7 +139,7 @@
 .catalogue-meta {
   display: flex;
   gap: 15px;
-  color: #117d87;
+  color: #2457a7;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;

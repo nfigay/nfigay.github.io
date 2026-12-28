@@ -137,6 +137,85 @@ const canonical = 'https://beyondbabel.net' + path;
         content="Beyond Babel — Nicolas Figay" />
   <meta property="og:description" content={t.intro} />
   <meta property="og:url" content={canonical} />
+
+<style>
+.bb-portal-section {
+  background: #f6f8fb;
+  color: #23384d;
+  padding: 64px 0 80px;
+}
+.bb-portal-section h2 {
+  color: #17365d;
+  font-size: clamp(26px, 3vw, 38px);
+  margin: 10px 0 16px;
+}
+.bb-portal-intro {
+  color: #53677d;
+  line-height: 1.65;
+  margin-bottom: 30px;
+}
+.bb-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.bb-portal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 26px;
+  background: #fff;
+  border: 1px solid #d9e3f0;
+  border-radius: 15px;
+  color: #23384d;
+  text-decoration: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.bb-portal-card:hover,
+.bb-portal-card:focus-visible {
+  border-color: #2457a7;
+  box-shadow: 0 8px 26px rgba(23,54,93,.09);
+}
+.bb-portal-number,
+.bb-portal-action {
+  color: #2457a7;
+  font-weight: 700;
+}
+.bb-portal-card h3 {
+  color: #17365d;
+  font-size: 22px;
+  margin: 0;
+}
+.bb-portal-card p {
+  color: #53677d;
+  line-height: 1.65;
+  margin: 0;
+  flex: 1;
+}
+.bb-portal-about {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid #d9e3f0;
+}
+.bb-portal-about h2 { font-size: 23px; }
+.bb-portal-about p { color: #53677d; }
+.bb-portal-about a {
+  color: #2457a7;
+  font-weight: 700;
+}
+@media (max-width: 700px) {
+  .bb-portal-grid { grid-template-columns: 1fr; }
+  .bb-portal-about {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
 </head>
 <body id="top">
   <header class="site-header">
@@ -147,15 +226,14 @@ const canonical = 'https://beyondbabel.net' + path;
       </a>
 
       <nav class="navigation" aria-label="Main navigation">
-        <a href="#research">{t.nav[0]}</a>
-        <a href="#expertise">{t.nav[1]}</a>
-        <a href={fr ? "/fr/publications/" : "/publications/"}>{t.nav[2]}</a>
-        <a href={fr ? "/fr/search/" : "/search/"}>
-          {fr ? 'Recherche avancée' : 'Advanced Search'}
-        </a>
-        <a href={fr ? "/fr/explorations/" : "/explorations/"}>{t.nav[3]}</a>
-        <a href={fr ? "/fr/about/" : "/about/"}>{t.nav[4]}</a>
-      </nav>
+  <a href={path}>{fr ? 'Accueil' : 'Home'}</a>
+  <a href={fr ? '/fr/about/' : '/about/'}>{fr ? 'À propos' : 'About'}</a>
+  <a href={fr ? '/fr/publications/' : '/publications/'}>Publications</a>
+  <a href={fr ? '/fr/search/' : '/search/'}>
+    {fr ? 'Recherche avancée' : 'Advanced Search'}
+  </a>
+  <a href={fr ? '/fr/explorations/' : '/explorations/'}>Explorations</a>
+</nav>
 
       <a class="lang-switch" href={otherPath}
          hreflang={fr ? 'en' : 'fr'}
@@ -177,12 +255,12 @@ const canonical = 'https://beyondbabel.net' + path;
           <p class="hero-intro">{t.intro}</p>
 
           <div class="actions">
-            <a class="button primary" href="#research">
-              {t.action1} ↗
-            </a>
-            <a class="button outlined" href="#lab">
-              {t.action2}
-            </a>
+            <a class="button primary" href={fr ? '/fr/publications/' : '/publications/'}>
+    {fr ? 'Explorer les publications' : 'Explore publications'} ↗
+  </a>
+            <a class="button outlined" href={fr ? '/fr/search/' : '/search/'}>
+    {fr ? 'Recherche avancée' : 'Advanced Search'}
+  </a>
           </div>
 
           <p class="author">
@@ -252,118 +330,82 @@ const canonical = 'https://beyondbabel.net' + path;
       </div>
     </section>
 
-    <section class="section light" id="research">
-      <div class="container">
-        <p class="section-number">01 / RESEARCH</p>
-        <h2>{t.research}</h2>
-        <p class="section-intro">{t.researchText}</p>
 
-        <div class="card-grid">
-          {t.topics.map((topic, index) => (
-            <article class="card">
-              <span class="card-number">0{index+1}</span>
-              <h3>{topic[0]}</h3>
-              <p>{topic[1]}</p>
-            </article>
-          ))}
-        </div>
+<section class="bb-portal-section" id="explore">
+  <div class="container">
+    <p class="eyebrow">
+      {fr ? 'EXPLORER BEYOND BABEL' : 'EXPLORE BEYOND BABEL'}
+    </p>
+    <h2>{fr ? 'Accéder aux ressources' : 'Access the resources'}</h2>
+    <p class="bb-portal-intro">
+      {fr
+        ? 'Publications, recherche dans le corpus, applications et ressources pédagogiques.'
+        : 'Publications, corpus search, applications and educational resources.'}
+    </p>
+    <div class="bb-portal-grid">
+      {[
+        {
+          number: '01',
+          title: 'Publications',
+          description: fr
+            ? 'Explorer les 259 articles référencés.'
+            : 'Explore the 259 indexed articles.',
+          link: fr ? '/fr/publications/' : '/publications/',
+          action: fr ? 'Consulter le catalogue' : 'Browse the catalogue'
+        },
+        {
+          number: '02',
+          title: fr ? 'Recherche avancée' : 'Advanced Search',
+          description: fr
+            ? 'Rechercher dans les articles, analyser les cooccurrences et explorer les concepts.'
+            : 'Search articles, analyze co-occurrences and explore concepts.',
+          link: fr ? '/fr/search/' : '/search/',
+          action: fr ? 'Rechercher dans le corpus' : 'Search the corpus'
+        },
+        {
+          number: '03',
+          title: 'Explorations',
+          description: fr
+            ? 'Découvrir ArchiCG, le médiateur BPMN et le radar stratégique.'
+            : 'Explore ArchiCG, the BPMN mediator and the strategic radar.',
+          link: fr ? '/fr/explorations/' : '/explorations/',
+          action: fr ? 'Ouvrir les applications' : 'Open applications'
+        },
+        {
+          number: '04',
+          title: fr ? 'Formations' : 'Training',
+          description: fr
+            ? 'Consulter les formations et les ressources pédagogiques.'
+            : 'Browse courses and educational resources.',
+          link: '/training/catalogue/',
+          action: fr ? 'Voir le catalogue' : 'Browse courses'
+        }
+      ].map(item => (
+        <a class="bb-portal-card" href={item.link}>
+          <span class="bb-portal-number">{item.number}</span>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+          <span class="bb-portal-action">{item.action} →</span>
+        </a>
+      ))}
+    </div>
 
+    <div class="bb-portal-about">
+      <div>
+        <h2>{fr ? 'Démarche scientifique' : 'Research approach'}</h2>
+        <p>
+          {fr
+            ? 'Interopérabilité, ingénierie des modèles et représentations des connaissances.'
+            : 'Interoperability, model engineering and knowledge representation.'}
+        </p>
       </div>
-    </section>
+      <a href={fr ? '/fr/about/' : '/about/'}>
+        {fr ? 'À propos et parcours' : 'About and background'} →
+      </a>
+    </div>
+  </div>
+</section>
 
-    <section class="section dark" id="expertise">
-      <div class="container">
-        <p class="section-number">02 / ENGINEERING</p>
-        <h2>{t.expertise}</h2>
-        <p class="section-intro">{t.expertiseText}</p>
-
-        <div class="expertise-grid">
-          {t.expertises.map((item) => (
-            <article class="expertise-card">
-              <h3>{item[0]}</h3>
-              <p>{item[1]}</p>
-            </article>
-          ))}
-        </div>
-
-        <div class="ecosystem">
-          <span class="eyebrow">{t.standards}</span>
-          <h3>{t.ecosystems}</h3>
-          <p>{t.ecosystemsText}</p>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="section light" id="publications">
-      <div class="container">
-        <p class="section-number">03 / PUBLICATIONS</p>
-        <h2>{t.publications}</h2><a class="text-link" href={fr ? "/fr/publications/" : "/publications/"}>{fr ? "Consulter le catalogue" : "Explore the catalogue"} ↗</a>
-        <p class="section-intro">{t.publicationsText}</p>
-
-        <div class="publication-grid">
-          <article class="feature-card">
-            <span class="feature-icon">◈</span>
-            <h3>{t.publications}</h3>
-            <p>{t.archive}</p>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-icon">▷</span>
-            <h3>{t.slides}</h3>
-            <p>{t.slidesText}</p>
-            <span class="tech-tag">Reveal.js · HTML · JavaScript</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section dark" id="lab">
-      <div class="container">
-        <p class="section-number">04 / INTERACTIVE LAB</p>
-        <h2>{t.lab}</h2><a class="text-link" href={fr ? "/fr/explorations/" : "/explorations/"}>{fr ? "Toutes les explorations" : "All explorations"} ↗</a>
-        <p class="section-intro">{t.labText}</p>
-
-        <div class="project-grid">
-          {projects.map((p) => (
-            <article class="project-card">
-              <span class="project-symbol">◇</span>
-              <h3>{p.name}</h3>
-              <p>{p.desc}</p>
-              <a href={p.url} target="_blank" rel="noopener noreferrer">
-                 {fr ? 'Ouvrir la ressource' : 'Open resource'} ↗
-               </a>
-               <a href={p.source} target="_blank" rel="noopener noreferrer">
-                 {fr ? 'Code source' : 'Source code'} ↗
-               </a>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="section light" id="about">
-      <div class="container about-grid">
-        <div>
-          <p class="section-number">05 / ABOUT</p>
-          <h2>{t.about}</h2><a class="text-link" href={fr ? "/fr/about/" : "/about/"}>{fr ? "Parcours et production" : "Background & contributions"} ↗</a>
-          <h3 class="about-name">Dr Nicolas Figay</h3>
-          <p>{t.aboutText}</p>
-          <p>{t.contactText}</p>
-          <a class="text-link"
-             href="https://github.com/nfigay"
-             target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
-        </div>
-
-        <aside class="about-aside">
-          <h3>{t.contact}</h3>
-          <p>{t.ecosystemsText}</p>
-          <p class="disclaimer">{t.disclaimer}</p>
-        </aside>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
@@ -385,6 +427,6 @@ const canonical = 'https://beyondbabel.net' + path;
    <script is:inline src="/scripts/site-ui.js"></script>
 
 
-<script is:inline src="/scripts/scroll-stage.js"></script>
+
 </body>
 </html>

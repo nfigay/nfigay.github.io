@@ -5,7 +5,7 @@
   background: #f6f8fb;
   --bb-ink: #23384d;
   --bb-muted: #526579;
-  --bb-accent: #12858e;
+  --bb-accent: #2457a7;
   --bb-line: #d7e1ea;
   --bb-header: 80px;
 }
@@ -34,11 +34,11 @@ body { background: #f6f8fb; color: var(--bb-ink); }
 .brand-icon, .brand-dot { color: var(--bb-accent); }
 .navigation a { color: #41576b; }
 .navigation a:hover { color: var(--bb-accent); }
-.lang-switch { background: #ddf2f0; color: #146c73; }
+.lang-switch { background: #eaf1fc; color: #214b8e; }
 
 .hero {
   background:
-    radial-gradient(ellipse at 75% 30%, #e0f3f2, transparent 60%),
+    radial-gradient(ellipse at 75% 30%, #eaf1fc, transparent 60%),
     #f6f8fb;
 }
 .hero h1 { color: #20364e; }
@@ -46,10 +46,10 @@ body { background: #f6f8fb; color: var(--bb-ink); }
 .hero h2 { color: #344f66; }
 .hero-intro, .author span { color: var(--bb-muted); }
 
-.button.primary { background: #137f87; color: #fff; }
+.button.primary { background: #2457a7; color: #fff; }
 .button.outlined {
-  border-color: #9ab6be;
-  color: #176f77;
+  border-color: #a6bde0;
+  color: #2457a7;
 }
 
 .graph-panel {
@@ -59,7 +59,7 @@ body { background: #f6f8fb; color: var(--bb-ink); }
 }
 .graph-heading, .graph-help { color: #607589; }
 .graph-links line { stroke: #9bb9c5; }
-.graph-node .node-core { fill: #e5f5f3; }
+.graph-node .node-core { fill: #eaf1fc; }
 .graph-node text { fill: #24485b; }
 
 .light, .dark { background: #f6f8fb; color: var(--bb-ink); }
@@ -76,7 +76,7 @@ body { background: #f6f8fb; color: var(--bb-ink); }
 .expertise-card p, .project-card p { color: var(--bb-muted); }
 
 .ecosystem {
-  background: #e9f5f4;
+  background: #eaf1fc;
   border-color: var(--bb-accent);
 }
 .ecosystem p { color: var(--bb-muted); }
@@ -90,7 +90,7 @@ body { background: #f6f8fb; color: var(--bb-ink); }
 .footer p { color: var(--bb-muted); }
 
 .back-to-top {
-  background: #137f87;
+  background: #2457a7;
   color: #fff;
 }
 
@@ -131,7 +131,7 @@ body { background: #f6f8fb; color: var(--bb-ink); }
 
 .bb-panel.is-active {
   border-color: var(--bb-accent);
-  background: #f3fbfa;
+  background: #f1f5fd;
 }
 
 .bb-panel-heading {
@@ -152,8 +152,8 @@ body { background: #f6f8fb; color: var(--bb-ink); }
 }
 
 .bb-panel.is-active .bb-panel-heading {
-  background: #e3f3f1;
-  color: #126d77;
+  background: #e4edfc;
+  color: #214b8e;
 }
 
 .bb-panel-heading:focus-visible {

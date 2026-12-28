@@ -1,5 +1,7 @@
 ---
-import { productions } from '../data/productions.mjs';
+import { productions as existingProductions } from '../data/productions.mjs';
+import { scientificPublications } from '../data/scientific-publications.mjs';
+const productions = [...existingProductions, ...scientificPublications];
 
 const { lang = 'en' } = Astro.props;
 const fr = lang === 'fr';

@@ -154,7 +154,7 @@ const apps = section === 'explorations'
   {section === "about" && <ScientificIdentity lang={lang} detailed />}
 
   {section === "about" && <ExtendedAbout lang={lang} />}
-  {section !== 'explorations' && (
+  {section === 'about' && (
   <section class="section light">
     <div class="container detail-grid">
       {data.cards.map((card, i) => (

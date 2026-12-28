@@ -28,6 +28,12 @@ const searchLabel=fr?'Rechercher un titre ou un sujet':'Search title or topic';
     <h3>{isArticles?item.title:item.name}</h3>
 
     <p>{isArticles ? (nativeArticles[articleSlug(item)]?.intro || item.excerpt) : item.summary}</p>
+     {!isArticles && item.description && (
+       <details class="bb-project-details">
+         <summary>{fr ? 'Description complète' : 'Full description'}</summary>
+         <p style="white-space: pre-line">{item.description}</p>
+       </details>
+     )}
     {isArticles && (
       <div class="bb-article-original-link">
       <a class="bb-article-detail-link"

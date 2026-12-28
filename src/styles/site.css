@@ -40,7 +40,7 @@ a { color: inherit; }
   letter-spacing: -.5px;
 }
 
-.brand-icon, .brand-dot { color: #6fe0d2; }
+.brand-icon, .brand-dot { color: #6297e8; }
 .brand-icon { margin-right: 8px; font-size: 25px; }
 
 .navigation {
@@ -56,11 +56,11 @@ a { color: inherit; }
   font-size: 13px;
 }
 
-.navigation a:hover { color: #6fe0d2; }
+.navigation a:hover { color: #6297e8; }
 
 .lang-switch {
   color: #101c2d;
-  background: #a9ebe3;
+  background: #dce9fc;
   font-size: 13px;
   font-weight: 750;
   border-radius: 6px;
@@ -88,7 +88,7 @@ a { color: inherit; }
 }
 
 .eyebrow, .section-number {
-  color: #6fe0d2;
+  color: #6297e8;
   font-size: 12px;
   letter-spacing: 2px;
   font-weight: 750;
@@ -102,7 +102,7 @@ a { color: inherit; }
   margin: 20px 0 25px;
 }
 
-.hero h1 span { color: #6fe0d2; }
+.hero h1 span { color: #6297e8; }
 
 .hero h2 {
   font-size: clamp(24px, 3vw, 36px);
@@ -135,7 +135,7 @@ a { color: inherit; }
   font-weight: 700;
 }
 
-.primary { background: #a8e9e1; color: #112839; }
+.primary { background: #dce9fc; color: #112839; }
 .outlined { border: 1px solid #72899b; color: white; }
 
 .author { font-weight: 750; margin-top: 40px; }
@@ -164,7 +164,7 @@ a { color: inherit; }
 }
 
 .live-dot {
-  background: #6fe0d2;
+  background: #6297e8;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -181,13 +181,13 @@ a { color: inherit; }
 .graph-node { cursor: pointer; transition: opacity .2s; }
 
 .graph-node .node-halo {
-  fill: #6fe0d2;
+  fill: #6297e8;
   opacity: .09;
 }
 
 .graph-node .node-core {
   fill: #16374a;
-  stroke: #6fe0d2;
+  stroke: #6297e8;
   stroke-width: 2;
 }
 
@@ -226,7 +226,7 @@ a { color: inherit; }
 .light { background: #f5f8fb; }
 .dark { background: #142337; }
 
-.light .section-number { color: #187b82; }
+.light .section-number { color: #2457a7; }
 
 .section h2 {
   font-size: clamp(31px, 4vw, 47px);
@@ -256,7 +256,7 @@ a { color: inherit; }
 }
 
 .card-number {
-  color: #17868e;
+  color: #2457a7;
   font-size: 12px;
   font-weight: 800;
 }
@@ -291,7 +291,7 @@ a { color: inherit; }
 .ecosystem {
   margin-top: 36px;
   background: #1b3548;
-  border-left: 3px solid #6fe0d2;
+  border-left: 3px solid #6297e8;
   padding: 27px 32px;
   border-radius: 0 10px 10px 0;
 }
@@ -305,16 +305,16 @@ a { color: inherit; }
   gap: 20px;
 }
 
-.feature-icon { font-size: 33px; color: #16848b; }
+.feature-icon { font-size: 33px; color: #2457a7; }
 .tech-tag {
   font-size: 12px;
-  color: #16848b;
+  color: #2457a7;
   font-weight: 700;
 }
 
 .project-grid { grid-template-columns: repeat(3, 1fr); }
-.project-symbol { color: #6fe0d2; font-size: 34px; }
-.project-card a { color: #7de6d9; font-size: 13px; }
+.project-symbol { color: #6297e8; font-size: 34px; }
+.project-card a { color: #6297e8; font-size: 13px; }
 
 .about-grid {
   display: grid;
@@ -323,7 +323,7 @@ a { color: inherit; }
 }
 
 .about-grid p { line-height: 1.8; }
-.about-name { color: #147d85; }
+.about-name { color: #2457a7; }
 .about-aside {
   background: white;
   border: 1px solid #dce5ed;
@@ -332,7 +332,7 @@ a { color: inherit; }
 }
 
 .disclaimer { font-size: 12px; color: #66788a; }
-.text-link { color: #137e86; font-weight: 700; }
+.text-link { color: #2457a7; font-weight: 700; }
 
 .footer {
   padding: 36px 0;
@@ -347,7 +347,7 @@ a { color: inherit; }
 }
 
 .footer p { color: #a5b9c9; font-size: 13px; }
-.footer a { color: #a5e9e1; }
+.footer a { color: #6297e8; }
 
 @media (max-width: 950px) {
   .hero-layout { grid-template-columns: 1fr; }
@@ -398,7 +398,7 @@ html {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #74dfd4;
+  background: #2457a7;
   color: #102334;
   font-size: 24px;
   font-weight: 700;
@@ -435,7 +435,7 @@ html {
 .section-disclosure > summary:focus-visible,
 .detail-card summary:focus-visible,
 .back-to-top:focus-visible {
-  outline: 3px solid #61cabf;
+  outline: 3px solid #6297e8;
   outline-offset: 3px;
 }
 
@@ -485,7 +485,7 @@ html {
 }
 
 .detail-card[open] {
-  border-color: #57bbb5;
+  border-color: #6297e8;
 }
 
 @media (max-width: 700px) {
@@ -550,7 +550,7 @@ html {
 }
 
 .scroll-ux-enabled .section.ux-active .section-number {
-  color: #43bfb5;
+  color: #6297e8;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -613,7 +613,7 @@ html {
 }
 
 .fold-toggle:focus-visible {
-  outline: 3px solid #6fe0d2;
+  outline: 3px solid #6297e8;
   outline-offset: 3px;
 }
 
@@ -709,7 +709,7 @@ html {
 }
 
 .adaptive-toggle:focus-visible {
-  outline: 3px solid #6fe0d2;
+  outline: 3px solid #6297e8;
   outline-offset: 4px;
 }
 
