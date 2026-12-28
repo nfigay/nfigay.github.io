@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import { applications } from '../data/online-applications.mjs';
+import { catalogueCounts } from '../lib/catalogue-stats.mjs';
 import '../styles/beyondbabel-content.css';
 import ScientificIdentity from './ScientificIdentity.astro';
 import '../styles/scientific-identity.css';
@@ -229,6 +230,7 @@ const canonical = 'https://beyondbabel.net' + path;
   <a href={path}>{fr ? 'Accueil' : 'Home'}</a>
   <a href={fr ? '/fr/about/' : '/about/'}>{fr ? 'À propos' : 'About'}</a>
   <a href={fr ? '/fr/publications/' : '/publications/'}>Publications</a>
+  <a href={fr ? '/fr/articles/' : '/articles/'}>Articles</a>
   <a href={fr ? '/fr/search/' : '/search/'}>
     {fr ? 'Recherche avancée' : 'Advanced Search'}
   </a>
@@ -346,15 +348,24 @@ const canonical = 'https://beyondbabel.net' + path;
       {[
         {
           number: '01',
-          title: 'Publications',
+          title: fr ? 'Publications scientifiques' : 'Scientific publications',
           description: fr
-            ? 'Explorer les 259 articles référencés.'
-            : 'Explore the 259 indexed articles.',
+            ? 'Explorer ' + catalogueCounts.publications + ' références bibliographiques.'
+            : 'Explore ' + catalogueCounts.publications + ' bibliographic references.',
           link: fr ? '/fr/publications/' : '/publications/',
-          action: fr ? 'Consulter le catalogue' : 'Browse the catalogue'
+          action: fr ? 'Consulter les publications' : 'Browse publications'
         },
         {
           number: '02',
+          title: fr ? 'Articles et réflexions' : 'Articles & reflections',
+          description: fr
+            ? 'Explorer ' + catalogueCounts.articles + ' articles et réflexions.'
+            : 'Explore ' + catalogueCounts.articles + ' articles and reflections.',
+          link: fr ? '/fr/articles/' : '/articles/',
+          action: fr ? 'Consulter les articles' : 'Browse articles'
+        },
+        {
+          number: '03',
           title: fr ? 'Recherche avancée' : 'Advanced Search',
           description: fr
             ? 'Rechercher dans les articles, analyser les cooccurrences et explorer les concepts.'
@@ -363,7 +374,7 @@ const canonical = 'https://beyondbabel.net' + path;
           action: fr ? 'Rechercher dans le corpus' : 'Search the corpus'
         },
         {
-          number: '03',
+          number: '04',
           title: 'Explorations',
           description: fr
             ? 'Découvrir ArchiCG, le médiateur BPMN et le radar stratégique.'
@@ -372,7 +383,7 @@ const canonical = 'https://beyondbabel.net' + path;
           action: fr ? 'Ouvrir les applications' : 'Open applications'
         },
         {
-          number: '04',
+          number: '05',
           title: fr ? 'Formations' : 'Training',
           description: fr
             ? 'Consulter les formations et les ressources pédagogiques.'

@@ -10,14 +10,21 @@ const isArticles=kind==='articles';
 const items=isArticles?articles:projects;
 const title=isArticles?(fr?'Articles et réflexions':'Articles & reflections'):(fr?'Projets et initiatives':'Projects & initiatives');
 const description=isArticles?
-(fr?'Titres et extraits issus de la liste d’articles fournie. Les URL, dates et références bibliographiques restent à compléter.':'Titles and excerpts from the supplied article list. URLs, dates and bibliographic references still require verification.'):
+(fr?'Analyses et réflexions sur l’interopérabilité, les modèles, la sémantique et la collaboration numérique.':'Analyses and reflections on interoperability, models, semantics and digital collaboration.'):
 (fr?'Historique de projets issu de votre liste fournie ; les périodes indiquées ne sont pas ici validées comme statut actuel.':'Project history from your supplied list; the stated date ranges are not independently validated as current status.');
 const searchLabel=fr?'Rechercher un titre ou un sujet':'Search title or topic';
 ---
 <section class="section light bb-source-catalogue" data-catalogue={kind} aria-label={title}>
  <div class="container">
-  <p class="section-number">{isArticles?'ARTICLES / IDEAS':'PROJECTS / ECOSYSTEMS'}</p>
-  <h2>{title}</h2><p class="section-intro">{description}</p>
+  {!isArticles && (
+    <p class="section-number">PROJECTS / ECOSYSTEMS</p>
+  )}
+  {!isArticles && (
+    <>
+      <h2>{title}</h2>
+      <p class="section-intro">{description}</p>
+    </>
+  )}
   <label class="bb-search-label">{searchLabel}
    <input type="search" data-catalogue-search placeholder={fr?'Mot-clé…':'Keyword…'} autocomplete="off" />
   </label>

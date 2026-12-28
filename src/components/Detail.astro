@@ -6,6 +6,7 @@ import SourceCatalogues from './SourceCatalogues.astro';
 import ExtendedAbout from './ExtendedAbout.astro';
 import ScientificIdentity from './ScientificIdentity.astro';
 import PublicationCatalogue from './PublicationCatalogue.astro';
+import { catalogueCounts } from '../lib/catalogue-stats.mjs';
 import '../styles/scientific-identity.css';
 import '../styles/beyondbabel-light.css';
 
@@ -66,6 +67,18 @@ const content = {
       ]
     }
   },
+  articles: {
+    en: {
+      title: 'Articles & reflections',
+      intro: 'Articles, technical analyses and reflections on interoperability, models, meaning and digital collaboration.',
+      cards: []
+    },
+    fr: {
+      title: 'Articles et réflexions',
+      intro: 'Articles, analyses techniques et réflexions sur l’interopérabilité, les modèles, le sens et la collaboration numérique.',
+      cards: []
+    }
+  },
   explorations: {
     en: {
       title: 'Applications and experiments',
@@ -119,8 +132,36 @@ const apps = section === 'explorations'
         href={'https://beyondbabel.net/' + section + '/'} />
   <link rel="alternate" hreflang="fr"
         href={'https://beyondbabel.net/fr/' + section + '/'} />
+
+<style is:global>
+  body.bb-catalogue-page .detail-hero {
+    min-height: 0 !important;
+    height: auto !important;
+    padding-top: clamp(2rem, 4vw, 3.5rem) !important;
+    padding-bottom: clamp(1rem, 2vw, 2rem) !important;
+  }
+
+  body.bb-catalogue-page .detail-hero .hero-intro {
+    margin-bottom: 0.75rem;
+  }
+
+  body.bb-catalogue-page main > section.section {
+    padding-top: clamp(1.25rem, 3vw, 2.5rem) !important;
+  }
+
+  body.bb-catalogue-page .bb-source-catalogue {
+    padding-top: clamp(1.25rem, 3vw, 2rem) !important;
+  }
+
+  body.bb-catalogue-page .bb-source-catalogue
+  .bb-search-label {
+    margin-top: 0;
+  }
+</style>
 </head>
-<body id="top">
+<body id="top" class={['articles', 'publications'].includes(section)
+    ? 'bb-catalogue-page'
+    : undefined}>
 <header class="site-header">
   <div class="container header-content">
     <a class="brand" href={home}>
@@ -130,6 +171,7 @@ const apps = section === 'explorations'
       <a href={home}>{fr ? 'Accueil' : 'Home'}</a>
       <a href={prefix + '/about/'}>{fr ? 'À propos' : 'About'}</a>
       <a href={prefix + '/publications/'}>Publications</a>
+      <a href={prefix + '/articles/'}>Articles</a>
        <a href={prefix + '/search/'}>
          {fr ? 'Recherche avancée' : 'Advanced Search'}
        </a>
@@ -145,6 +187,34 @@ const apps = section === 'explorations'
       <p class="eyebrow">BEYOND BABEL · NICOLAS FIGAY</p>
       <h1>{data.title}</h1>
       <p class="hero-intro">{data.intro}</p>
+      {section === 'publications' && (
+        <p>
+          {catalogueCounts.publications}
+          {fr ? ' références bibliographiques' : ' bibliographic references'}
+        </p>
+      )}
+      {section === 'articles' && (
+        <p>
+          {catalogueCounts.articles}
+          {fr ? ' articles et réflexions' : ' articles and reflections'}
+        </p>
+      )}
+      {section === 'publications' && (
+        <p>
+          <a href={prefix + '/articles/'}>
+            {fr ? 'Voir aussi les articles et réflexions' : 'See also articles and reflections'}
+            {' (' + catalogueCounts.articles + ') →'}
+          </a>
+        </p>
+      )}
+      {section === 'articles' && (
+        <p>
+          <a href={prefix + '/publications/'}>
+            {fr ? 'Voir aussi les publications scientifiques' : 'See also scientific publications'}
+            {' (' + catalogueCounts.publications + ') →'}
+          </a>
+        </p>
+      )}
       <a class="button outlined" href={home}>
         ← {fr ? 'Retour à l’accueil' : 'Back to home'}
       </a>
@@ -218,7 +288,7 @@ const apps = section === 'explorations'
     </section>
   )}
 {section === "publications" && <PublicationCatalogue lang={lang} />}
-{section === 'publications' && <SourceCatalogues lang={lang} kind="articles" />}
+{section === 'articles' && <SourceCatalogues lang={lang} kind="articles" />}
 
   {section === 'explorations' && (
     <section class="section light">
