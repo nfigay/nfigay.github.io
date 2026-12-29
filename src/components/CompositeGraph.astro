@@ -1,0 +1,171 @@
+---
+interface Props {
+  lang: 'fr' | 'en';
+}
+
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+---
+
+<div class="graph-panel bb-composite-home">
+  <div class="graph-heading">
+    <span class="live-dot"></span>
+    {fr ? 'EXPLORER BEYOND BABEL' : 'EXPLORE BEYOND BABEL'}
+  </div>
+
+  <div class="bb-home-toolbar" role="group"
+    aria-label={fr ? 'Commandes du graphe' : 'Graph controls'}>
+
+    <button id="bb-collapse-all" type="button">
+      {fr ? 'Tout réduire' : 'Collapse all'}
+    </button>
+
+    <button id="bb-expand-all" type="button">
+      {fr ? 'Tout développer' : 'Expand all'}
+    </button>
+
+    <button id="bb-fit" type="button">
+      {fr ? 'Recentrer' : 'Fit'}
+    </button>
+
+    <button id="bb-shuffle" type="button">
+      {fr ? 'Réorganiser ↻' : 'Reorganize ↻'}
+    </button>
+  </div>
+
+  <div id="bb-composite-canvas"
+    data-lang={lang}
+    role="application"
+    aria-label={fr
+      ? 'Graphe composite de navigation Beyond Babel'
+      : 'Beyond Babel composite navigation graph'}>
+  </div>
+
+  <div class="bb-home-detail"
+    id="bb-composite-detail"
+    aria-live="polite">
+    <strong>
+      {fr ? 'Explorer les contributions' : 'Explore contributions'}
+    </strong>
+    <p>
+      {fr
+        ? 'Sélectionnez un ensemble, développez-le puis ouvrez une ressource.'
+        : 'Select a group, expand it, then open a resource.'}
+    </p>
+  </div>
+
+  <p class="bb-home-feedback"
+    id="bb-composite-feedback"
+    aria-live="polite">
+    {fr ? 'Initialisation du graphe…' : 'Loading graph…'}
+  </p>
+</div>
+
+<style>
+  .bb-composite-home {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: auto !important;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+  }
+
+  .bb-home-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 8px;
+  }
+
+  .bb-home-toolbar button,
+  .bb-home-detail button {
+    appearance: none;
+    border: 1px solid #aac2de;
+    border-radius: 7px;
+    background: #eaf1fc;
+    color: #17365d;
+    padding: 6px 9px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  .bb-home-toolbar button:hover,
+  .bb-home-detail button:hover {
+    background: #d7e6f8;
+  }
+
+  #bb-composite-canvas {
+    box-sizing: border-box;
+    position: relative;
+    display: block;
+    width: 100%;
+    height: clamp(265px, 30vw, 360px);
+    min-height: 265px;
+    background: #f9fbfe;
+    border: 1px solid #d5e2f0;
+    border-radius: 10px;
+    touch-action: none;
+  }
+
+  .bb-home-detail {
+    box-sizing: border-box;
+    margin-top: 9px;
+    padding: 10px 12px;
+    min-height: 70px;
+    max-height: 170px;
+    overflow: auto;
+    border: 1px solid #d5e2f0;
+    border-radius: 9px;
+    background: #f6f9fd;
+    color: #17365d;
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .bb-home-detail h2 {
+    font-size: 0.93rem;
+    margin: 0 0 6px;
+    color: #17365d;
+  }
+
+  .bb-home-detail p {
+    margin: 5px 0;
+    font-size: inherit;
+  }
+
+  .bb-home-detail a {
+    display: inline-block;
+    margin: 4px 10px 4px 0;
+    color: #2457a7;
+    text-decoration: underline;
+  }
+
+  .bb-home-feedback {
+    margin: 7px 0 0;
+    font-size: 0.76rem;
+    color: #52657a;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 760px) {
+    #bb-composite-canvas {
+      height: 320px;
+    }
+
+    .bb-home-toolbar button {
+      font-size: 0.75rem;
+    }
+  }
+</style>
+
+<script is:inline src="/vendor/bb-composite/cytoscape.min.js"></script>
+<script is:inline src="/vendor/bb-composite/cytoscape-expand-collapse.js"></script>
+<script is:inline src="/vendor/bb-composite/layout-base.js"></script>
+<script is:inline src="/vendor/bb-composite/cose-base.js"></script>
+<script is:inline src="/vendor/bb-composite/cytoscape-fcose.js"></script>
+<script is:inline src="/scripts/composite-graph.js"></script>

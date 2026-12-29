@@ -1,0 +1,129 @@
+---
+const title = 'Prototype de graphe composite — Beyond Babel';
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>{title}</title>
+  <style>
+    :global(body) {
+      font-family: system-ui, sans-serif;
+      color: #17365d;
+      background: #f6f8fb;
+      margin: 0;
+    }
+    main {
+      max-width: 1280px;
+      padding: 24px;
+      margin: auto;
+    }
+    header { margin-bottom: 20px; }
+    h1 { margin: 12px 0; }
+    a { color: #2457a7; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+      gap: 16px;
+    }
+    .canvas, aside {
+      background: white;
+      border: 1px solid #d9e3f0;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    #bb-composite-canvas {
+      height: 550px;
+      width: 100%;
+    }
+    aside { padding: 20px; }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    button {
+      background: #eaf1fc;
+      color: #17365d;
+      border: 1px solid #b9c9de;
+      border-radius: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+    }
+    button:hover { background: #d9e3f0; }
+    .note { color: #52657a; font-size: .9rem; }
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      #bb-composite-canvas { height: 400px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/fr/">← Beyond Babel</a>
+      <h1>Prototype de graphe composite navigable</h1>
+      <p>
+        Expérimentation en lecture seule fondée sur Cytoscape
+        et les mécanismes de composition utilisés dans ArchiCG.
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <button id="bb-collapse-all">Tout réduire</button>
+      <button id="bb-expand-all">Tout développer</button>
+      <button id="bb-fit">Recentrer</button>
+      <button id="bb-shuffle" type="button"
+        title="Calculer une nouvelle disposition avec fCoSE">
+        Réorganiser ↻
+      </button>
+    </div>
+
+    <div class="layout">
+      <div class="canvas">
+        <div id="bb-composite-canvas"
+          role="application"
+          aria-label="Explorateur de graphe composite">
+        </div>
+      </div>
+
+      <aside>
+        <div id="bb-composite-detail">
+          <h2>Explorer les contributions</h2>
+          <p>
+            Sélectionnez un nœud pour afficher sa description,
+            développer le composite ou ouvrir une ressource.
+          </p>
+        </div>
+        <p id="bb-composite-feedback"
+          class="note"
+          aria-live="polite">
+          Initialisation du graphe…
+        </p>
+      </aside>
+    </div>
+
+    <p class="note">
+      Prototype : les groupes sont des espaces de navigation.
+      Les liens documentaires ne constituent pas automatiquement
+      des relations scientifiques validées.
+    </p>
+  </main>
+
+  <script is:inline
+    src="/vendor/bb-composite/cytoscape.min.js"></script>
+  <script is:inline
+    src="/vendor/bb-composite/cytoscape-expand-collapse.js"></script>
+  <script is:inline
+    src="/vendor/bb-composite/layout-base.js"></script>
+  <script is:inline
+    src="/vendor/bb-composite/cose-base.js"></script>
+  <script is:inline
+    src="/vendor/bb-composite/cytoscape-fcose.js"></script>
+  <script is:inline
+    src="/scripts/composite-graph.js"></script>
+</body>
+</html>

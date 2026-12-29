@@ -112,6 +112,7 @@ const projects = applications.map(app => ({
 const path = fr ? '/fr/' : '/';
 const otherPath = fr ? '/' : '/fr/';
 const canonical = 'https://beyondbabel.net' + path;
+import CompositeGraph from './CompositeGraph.astro';
 ---
 
 <!doctype html>
@@ -272,63 +273,7 @@ const canonical = 'https://beyondbabel.net' + path;
 <ScientificIdentity lang={lang} />
         </div>
 
-        <div class="graph-panel">
-          <div class="graph-heading">
-            <span class="live-dot"></span>
-            KNOWLEDGE NETWORK
-          </div>
-
-          <svg id="knowledge-network" viewBox="0 0 500 390"
-               role="group"
-               aria-label="Interactive semantic network">
-            <g class="graph-links">
-              <line data-a="models" data-b="meaning"
-                    x1="105" y1="96" x2="250" y2="188"/>
-              <line data-a="meaning" data-b="people"
-                    x1="250" y1="188" x2="399" y2="86"/>
-              <line data-a="meaning" data-b="ai"
-                    x1="250" y1="188" x2="409" y2="308"/>
-              <line data-a="meaning" data-b="systems"
-                    x1="250" y1="188" x2="111" y2="303"/>
-              <line data-a="models" data-b="systems"
-                    x1="105" y1="96" x2="111" y2="303"/>
-              <line data-a="people" data-b="ai"
-                    x1="399" y1="86" x2="409" y2="308"/>
-              <line data-a="systems" data-b="ai"
-                    x1="111" y1="303" x2="409" y2="308"/>
-              <line data-a="models" data-b="people"
-                    x1="105" y1="96" x2="399" y2="86"/>
-            </g>
-            {[
-              {id:'models',x:105,y:96,r:37,label:'Models'},
-              {id:'meaning',x:250,y:188,r:50,label:'Meaning'},
-              {id:'people',x:399,y:86,r:38,label:'People'},
-              {id:'systems',x:111,y:303,r:39,label:'Systems'},
-              {id:'ai',x:409,y:308,r:30,label:'AI'}
-            ].map((n) => (
-              <g class="graph-node"
-                 data-id={n.id}
-                 role="button"
-                 tabindex="0"
-                 aria-label={'Explore '+n.label}
-                 aria-pressed="false">
-                <circle class="node-halo"
-                        cx={n.x} cy={n.y} r={n.r+10}/>
-                <circle class="node-core"
-                        cx={n.x} cy={n.y} r={n.r}/>
-                <text x={n.x} y={n.y+5}
-                      text-anchor="middle">{n.label}</text>
-              </g>
-            ))}
-          </svg>
-
-          <p class="graph-help" id="graph-status"
-             data-help={t.graphHelp}
-             data-related={t.graphRelated}
-             aria-live="polite">
-            {t.graphHelp}
-          </p>
-        </div>
+        <CompositeGraph lang={Astro.url.pathname.startsWith('/fr/') ? 'fr' : 'en'} />
       </div>
     </section>
 
@@ -432,7 +377,7 @@ const canonical = 'https://beyondbabel.net' + path;
     </div>
   </footer>
 
-  <script is:inline src="/scripts/network.js"></script>
+
 <a href="#top" class="back-to-top" data-back-to-top
       aria-label={fr ? "Revenir en haut" : "Back to top"}>↑</a>
    <script is:inline src="/scripts/site-ui.js"></script>
