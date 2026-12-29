@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import MainNavigation from './MainNavigation.astro';
 import { applications } from '../data/online-applications.mjs';
 import { catalogueCounts } from '../lib/catalogue-stats.mjs';
 import '../styles/beyondbabel-content.css';
@@ -227,16 +228,7 @@ import CompositeGraph from './CompositeGraph.astro';
         Beyond Babel<span class="brand-dot">.net</span>
       </a>
 
-      <nav class="navigation" aria-label="Main navigation">
-  <a href={path}>{fr ? 'Accueil' : 'Home'}</a>
-  <a href={fr ? '/fr/about/' : '/about/'}>{fr ? 'À propos' : 'About'}</a>
-  <a href={fr ? '/fr/publications/' : '/publications/'}>Publications</a>
-  <a href={fr ? '/fr/articles/' : '/articles/'}>Articles</a>
-  <a href={fr ? '/fr/search/' : '/search/'}>
-    {fr ? 'Recherche avancée' : 'Advanced Search'}
-  </a>
-  <a href={fr ? '/fr/explorations/' : '/explorations/'}>Explorations</a>
-</nav>
+      <MainNavigation lang={lang} />
 
       <a class="lang-switch" href={otherPath}
          hreflang={fr ? 'en' : 'fr'}
@@ -335,6 +327,15 @@ import CompositeGraph from './CompositeGraph.astro';
             : 'Browse courses and educational resources.',
           link: '/training/catalogue/',
           action: fr ? 'Voir le catalogue' : 'Browse courses'
+        },
+        {
+          number: '06',
+          title: fr ? 'Habiter Babel' : 'Inhabiting Babel',
+          description: fr
+            ? 'Un manifeste pour une ingénierie responsable du sens, par Nicolas Figay.'
+            : 'A manifesto for responsible meaning engineering by Nicolas Figay.',
+          link: fr ? '/fr/manifeste/' : '/manifesto/',
+          action: fr ? 'Découvrir le manifeste' : 'Explore the manifesto'
         }
       ].map(item => (
         <a class="bb-portal-card" href={item.link}>

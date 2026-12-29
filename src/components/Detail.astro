@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import MainNavigation from './MainNavigation.astro';
 import { applications } from '../data/online-applications.mjs';
 import '../styles/beyondbabel-content.css';
 import SourceCatalogues from './SourceCatalogues.astro';
@@ -167,16 +168,7 @@ const apps = section === 'explorations'
     <a class="brand" href={home}>
       <span class="brand-icon">✳</span> Beyond Babel
     </a>
-    <nav class="navigation" aria-label="Main navigation">
-      <a href={home}>{fr ? 'Accueil' : 'Home'}</a>
-      <a href={prefix + '/about/'}>{fr ? 'À propos' : 'About'}</a>
-      <a href={prefix + '/publications/'}>Publications</a>
-      <a href={prefix + '/articles/'}>Articles</a>
-       <a href={prefix + '/search/'}>
-         {fr ? 'Recherche avancée' : 'Advanced Search'}
-       </a>
-      <a href={prefix + '/explorations/'}>Explorations</a>
-    </nav>
+    <MainNavigation lang={lang} />
     <a class="lang-switch" href={other}>{fr ? 'EN' : 'FR'}</a>
   </div>
 </header>

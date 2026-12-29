@@ -1,0 +1,173 @@
+---
+import '../styles/site.css';
+import '../styles/beyondbabel-light.css';
+import MainNavigation from './MainNavigation.astro';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const home = fr ? '/fr/' : '/';
+const paths = { fr: '/fr/manifeste/', en: '/manifesto/' };
+const other = fr ? 'en' : 'fr';
+const origin = 'https://beyondbabel.net';
+const book = fr ? {
+  title: 'Habiter Babel',
+  subtitle: 'Un manifeste pour une ingénierie responsable du sens',
+  question: 'Quand deux métiers utilisent le même mot, comment savoir s’ils parlent de la même chose ?',
+  example: 'Pour un concepteur, une pièce « validée » peut être conforme au modèle. Pour un technicien de maintenance, elle doit pouvoir être remplacée sur le terrain. Que reste-t-il de cette différence quand leurs logiciels échangent un simple « oui » ?',
+  thesis: 'Habiter Babel, c’est apprendre à travailler avec ces différences. La cartographie sémantique rend visibles les points de vue de chaque métier, les traductions possibles entre eux et les décisions qui restent à prendre ensemble.',
+  action: 'Découvrir le livre sur Gumroad',
+  cover: '/images/manifesto/habiter-babel.png',
+  width: 1005, height: 1201,
+  url: 'https://nfigay.gumroad.com/l/habiterbabel?layout=profile'
+} : {
+  title: 'Inhabiting Babel',
+  subtitle: 'A Manifesto for Responsible Meaning Engineering',
+  question: 'When two professions use the same word, how can we tell whether they mean the same thing?',
+  example: 'For a designer, a “validated” part may match the model. For a maintenance technician, it must be possible to replace it in the field. What happens to that distinction when their software exchanges a simple “yes”?',
+  thesis: 'Inhabiting Babel means learning to work with those differences. Semantic cartography shows how each profession sees the problem, what can be translated across disciplines and which decisions still need to be made together.',
+  action: 'Explore the book on Gumroad',
+  cover: '/images/manifesto/inhabiting-babel.webp',
+  width: 1248, height: 1452,
+  url: 'https://nfigay.gumroad.com/l/InhabitingBabel'
+};
+const articles = {
+  fr: {
+    title: 'Habiter Babel à l’ère des LLMs : contre le fantasme de l’oracle omniscient',
+    href: 'https://www.linkedin.com/pulse/habiter-babel-%C3%A0-l%C3%A8re-des-llms-contre-le-fantasme-de-loracle-figay-1t65e/',
+    text: fr ? 'Comment une réponse fluide peut-elle masquer un désaccord entre plusieurs sources ?'
+             : 'How can a fluent answer hide a disagreement between sources?'
+  },
+  en: {
+    title: 'Inhabiting Babel: From AI Critique to Semantic Cartography',
+    href: 'https://www.linkedin.com/pulse/inhabiting-babel-from-ai-critique-semantic-nicolas-figay-nde4e/',
+    text: fr ? 'Où les modèles se recoupent-ils, et où chacun atteint-il ses limites ?'
+             : 'Where do different models overlap, and where does each one stop being useful?'
+  }
+};
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{book.title} — {fr ? 'Manifeste' : 'Manifesto'} · Beyond Babel</title>
+  <meta name="description" content={book.subtitle + ' · Nicolas Figay. ' + book.question} />
+  <link rel="canonical" href={origin + paths[lang]} />
+  <link rel="alternate" hreflang="fr" href={origin + paths.fr} />
+  <link rel="alternate" hreflang="en" href={origin + paths.en} />
+  <link rel="alternate" hreflang="x-default" href={origin + paths.en} />
+  <meta property="og:title" content={book.title + ' — Nicolas Figay'} />
+  <meta property="og:description" content={book.subtitle} />
+  <meta property="og:url" content={origin + paths[lang]} />
+  <meta property="og:image" content={origin + book.cover} />
+  <meta property="og:image:alt" content={book.title + ' — Nicolas Figay'} />
+  <meta property="og:type" content="book" />
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href={home}><span class="brand-icon" aria-hidden="true">✳</span> Beyond Babel<span class="brand-dot">.net</span></a>
+      <MainNavigation lang={lang} />
+      <a class="lang-switch" href={paths[other]} hreflang={other}
+        aria-label={fr ? 'English' : 'Français'}>{fr ? 'EN' : 'FR'}</a>
+    </div>
+  </header>
+  <main>
+    <section class="book" aria-labelledby="book-title">
+      <div class="container spread">
+        <div class="heading">
+          <p class="byline">{fr ? 'Le manifeste' : 'The manifesto'} <span aria-hidden="true">/</span> Nicolas Figay</p>
+          <h1 id="book-title">{book.title}</h1>
+          <p class="subtitle">{book.subtitle}</p>
+        </div>
+        <a class="cover" href={book.url} aria-label={book.action + ' — ' + book.title}>
+          <img src={book.cover} alt={(fr ? 'Couverture de ' : 'Cover of ') + book.title + ' — Nicolas Figay'}
+            width={book.width} height={book.height} fetchpriority="high" />
+        </a>
+        <div class="copy">
+          <p class="question">{book.question}</p>
+          <p>{book.example}</p>
+          <p>{book.thesis}</p>
+          <div class="editions">
+            <a class="button primary" href={book.url}>{book.action} <span aria-hidden="true">↗</span></a>
+            <a class="other" href={paths[other]} hreflang={other}>
+              {fr ? 'Édition anglaise' : 'French edition'} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="reading" aria-labelledby="articles-title">
+      <div class="container">
+        <h2 id="articles-title">{fr ? 'Deux articles pour aller plus loin' : 'Further reading'}</h2>
+        <div class="readings">
+          {[lang, other].map(code => (
+            <a href={articles[code].href} hreflang={code}>
+              <span class="language">{code === 'fr' ? (fr ? 'En français' : 'In French') : (fr ? 'En anglais' : 'In English')} · LinkedIn <span aria-hidden="true">↗</span></span>
+              <h3 lang={code}>{articles[code].title}</h3>
+              <p>{articles[code].text}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Beyond Babel · Dr Nicolas Figay</span>
+      <a href={home}>{fr ? 'Accueil' : 'Home'}</a>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+  .book { background: linear-gradient(115deg,#f6f8fb 42%,#edf3fc); }
+  .spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36%;
+    gap: 0 7%;
+    padding-block: clamp(2.5rem,5vw,4.5rem);
+    align-items: center;
+  }
+  .heading { align-self: end; }
+  .byline,.language {
+    margin: 0; color: var(--bb-accent); font-size: .77rem;
+    font-weight: 720; text-transform: uppercase; letter-spacing: .12em;
+  }
+  .byline span { margin-inline: .5em; color: #748dad; }
+  h1 { margin: .25em 0 .14em; color: #17365d; font-size: clamp(2.8rem,5.25vw,4.75rem); line-height: 1.07; letter-spacing: -.05em; }
+  .subtitle { margin: 0; color: #405c78; font: italic clamp(1.2rem,1.8vw,1.55rem)/1.4 Georgia,serif; text-wrap: balance; }
+  .cover { display: block; grid-column: 2; grid-row: 1 / 3; width: min(100%, 375px); justify-self: center; box-shadow: 0 20px 42px -10px #132f502e, 0 1px 5px #132f501a; }
+  .cover img { display: block; width: 100%; height: auto; }
+  .copy { align-self: start; max-width: 64ch; font-size: 1.04rem; line-height: 1.65; color: #3c5269; }
+  .copy p { margin: 0 0 .85em; }
+  .copy .question { color: #1c3650; font-size: clamp(1.16rem,1.55vw,1.42rem); font-weight: 650; line-height: 1.4; margin: 1.25em 0 .65em; text-wrap: pretty; }
+  .editions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.6rem; }
+  .editions a { font-size: .95rem; line-height: 1.4; }
+  .editions span { margin-left: .4em; }
+  .other { color: var(--bb-accent); font-weight: 650; text-underline-offset: .25em; }
+  .editions .primary:hover { background: #193e79; }
+  .reading { background: white; border-top: 1px solid var(--bb-line); padding: 2.25rem 0 3.5rem; }
+  .reading h2 { margin: 0 0 1.4rem; color: #17365d; font-size: clamp(1.55rem,2.4vw,2rem); letter-spacing: -.025em; }
+  .readings { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 5%; }
+  .readings a { text-decoration: none; border-top: 1px solid var(--bb-line); padding-top: 1.3rem; }
+  .readings h3 { font-size: 1.2rem; line-height: 1.35; color: #203d59; margin: .6rem 0; text-wrap: balance; }
+  .readings p { color: var(--bb-muted); margin: 0; line-height: 1.6; }
+  .readings a:hover h3 { text-decoration: underline; text-underline-offset: .16em; }
+  main a:focus-visible { outline: 3px solid var(--bb-accent); outline-offset: 5px; }
+  @media (max-width: 900px) {
+    .spread { gap: 0 4%; grid-template-columns: minmax(0, 1fr) 35%; }
+    .editions { gap: .75rem 1rem; }
+  }
+  @media (max-width: 720px) {
+    .spread, .readings { grid-template-columns: minmax(0, 1fr); }
+    .spread { padding-block: 2rem; }
+    .cover { grid-area: auto; width: min(60%, 235px); margin-top: 1.5rem; }
+    h1 { font-size: clamp(2rem, 9.4vw, 3.45rem); }
+    .copy { max-width: 100%; }
+    .editions { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+    .footer-inner { flex-wrap: wrap; }
+  }
+</style>

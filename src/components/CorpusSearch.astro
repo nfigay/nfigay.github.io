@@ -5,6 +5,7 @@ const fr = Astro.props.lang === 'fr';
   <nav>
     <a href={fr ? '/fr/' : '/'}>Beyond Babel</a>
     <span> / </span>
+    <a href={fr ? '/fr/manifeste/' : '/manifesto/'}>{fr ? 'Manifeste' : 'Manifesto'}</a>
     <a href={fr ? '/fr/publications/' : '/publications/'}>
       {fr ? 'Publications' : 'Publications'}
     </a>

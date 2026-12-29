@@ -1,0 +1,37 @@
+---
+const fr = Astro.props.lang === 'fr';
+const prefix = fr ? '/fr' : '';
+const links = [
+  [prefix + '/', fr ? 'Accueil' : 'Home'],
+  [prefix + '/about/', fr ? 'À propos' : 'About'],
+  [fr ? '/fr/manifeste/' : '/manifesto/', fr ? 'Manifeste' : 'Manifesto'],
+  [prefix + '/publications/', 'Publications'],
+  [prefix + '/articles/', 'Articles'],
+  [prefix + '/search/', fr ? 'Recherche avancée' : 'Advanced Search'],
+  [prefix + '/explorations/', 'Explorations']
+];
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<nav class="navigation" aria-label={fr ? 'Navigation principale' : 'Main navigation'}>
+  {links.map(([href, label]) => (
+    <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>
+  ))}
+</nav>
+
+<style>
+  .navigation a { white-space: nowrap; padding-block: .35rem; }
+  .navigation a[aria-current="page"] {
+    color: var(--bb-accent, #2457a7);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .4em;
+    text-decoration-thickness: 2px;
+  }
+  @media (max-width: 1080px) {
+    .navigation { gap: .45rem .9rem; }
+  }
+  @media (max-width: 900px) {
+    :global(.site-header .header-content) { flex-wrap: wrap; padding-block: .85rem; gap: .75rem; }
+    .navigation { order: 3; width: 100%; justify-content: flex-start; row-gap: .2rem; }
+  }
+</style>
